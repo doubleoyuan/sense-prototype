@@ -2309,8 +2309,8 @@ main.is-swapping { animation: mp-swap .35s ease; }
     const hadShown = shown.length; shown.forEach(f => f.classList.remove('is-say')); shown = [];
     const go = () => {
       let wait;
-      if (wide.matches) { r = (r + 1) % ROUNDS.length; ROUNDS[r].forEach((i, j) => say(i, j * 120)); wait = 6500; }
-      else { n = (n + 1) % TALK.length; wait = 1400 + say(n, 0) * 110 + (n === TALK.length - 1 ? 1600 : 0); }   // 字越多停越久；一輪結束多停一下
+      if (wide.matches) { r = (r + 1) % ROUNDS.length; ROUNDS[r].forEach((i, j) => say(i, j * 120)); wait = 3250; }   // 12-14 停留時間減半（原 6500）
+      else { n = (n + 1) % TALK.length; wait = 700 + say(n, 0) * 55 + (n === TALK.length - 1 ? 800 : 0); }   // 字越多停越久；一輪結束多停一下（12-14 全部減半，原 1400＋110／字＋1600）
       timer = setTimeout(() => { if (visible) step(); else timer = 0; }, wait);
     };
     if (hadShown && !reduce) setTimeout(go, 300); else go();   // 前一批收掉後再出下一批，不會疊在一起
