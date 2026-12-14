@@ -960,7 +960,7 @@ html { scroll-behavior: smooth; }
 /* 12-14 故事版：「其實你只需要做一件事」與三張卡片移進流程色帶，和「票券和費用怎麼走」共用背景 */
 .ex-flow-stage > .ex-turn, .ex-flow-stage > .ex-solve { position: relative; z-index: 1; }
 .ex-flow-stage > .ex-turn { margin: 0 0 24px; }
-.ex-flow-stage > .ex-solve { margin: 0 0 64px; }
+.ex-flow-stage > .ex-solve { margin: 0 0 120px; }   /* 12-14 和「票券和費用怎麼走」拉開（原 64px） */
 /* 12-14 三張卡片改成參考圖樣式：上方大圓角拱門、上圖下文、文字置中，不放 CTA；插圖為使用者提供的彩色等角插圖（透明底 webp） */
 .ex-flow-stage > .ex-solve li { align-items: center; gap: 10px; padding: 56px 28px 36px; text-align: center; border-radius: 80px 80px var(--r-20) var(--r-20); }
 .ex-flow-stage > .ex-solve .ex-q { align-self: center; text-align: center; text-decoration: none; }   /* 12-14 問句置中、拿掉刪除線 */
@@ -968,6 +968,11 @@ html { scroll-behavior: smooth; }
 /* 12-14 白卡從插圖頂端往下 60px 開始（原 110px，使用者要卡片加高），插圖上緣超出卡片 */
 .ex-flow-stage > .ex-solve li { margin-top: 60px; padding-top: 0; }
 .ex-flow-stage > .ex-solve .ex-solve-pic { margin-top: -60px; }
+/* 12-14 插圖上下緩慢漂浮（5 秒一個來回，三張錯開，不會同時起落）；減少動態效果時停住 */
+.ex-solve-pic { animation: ex-float 5s ease-in-out infinite; }
+.ex-solve li:nth-child(2) .ex-solve-pic { animation-delay: -1.7s; } .ex-solve li:nth-child(3) .ex-solve-pic { animation-delay: -3.4s; }
+@keyframes ex-float { 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .ex-solve-pic { animation: none; } }
 /* 12-14 三張卡片之間不留間距、黏在一起，相鄰共用一條框線 */
 .ex-flow-stage > .ex-solve { gap: 0; }
 .ex-flow-stage > .ex-solve li + li { margin-left: -1px; }
@@ -1016,7 +1021,7 @@ html { scroll-behavior: smooth; }
   .ex-flow-card { padding: 24px 20px; }
   .ex-sub.ex-flow-sub { margin: 0 0 16px; }
   .ex-flow-stage > .ex-turn { margin: 0 0 20px; }
-  .ex-flow-stage > .ex-solve { margin: 0 0 40px; }
+  .ex-flow-stage > .ex-solve { margin: 0 0 64px; }   /* 原 40px */
   .ex-flow-stage > .ex-solve li { padding: 40px 20px 24px; border-radius: 56px 56px var(--r-20) var(--r-20); }
   .ex-solve-pic { height: 180px; }
   .ex-flow-stage > .ex-solve li { margin-top: 50px; padding-top: 0; }
@@ -1411,6 +1416,11 @@ main.is-swapping { animation: mp-swap .35s ease; }
 .ex-stage.is-act .ex-fig { animation: ex-pop .5s calc(var(--i) * .15s) both; transform-origin: 50% 100%; }
 .ex-stage.is-act .ex-fig .pose-a { opacity: 0; transition: opacity 0s calc(var(--i) * .15s + .15s); }
 .ex-stage.is-act .ex-fig .pose-b { opacity: 1; transition: opacity 0s calc(var(--i) * .15s + .15s); }
+/* 12-14 第二輪對話時換回第一個動作（走路姿勢），第一輪再換回動作姿勢；每次切換都輕跳一下（兩組同樣的關鍵影格，換名字才會重播） */
+.ex-stage.is-act.is-r2 .ex-fig { animation-name: ex-pop2; }
+.ex-stage.is-act.is-r2 .ex-fig .pose-a { opacity: 1; }
+.ex-stage.is-act.is-r2 .ex-fig .pose-b { opacity: 0; }
+@keyframes ex-pop2 { 40% { transform: translateY(-10px) scale(1.03); } }
 @keyframes ex-pop { 40% { transform: translateY(-10px) scale(1.03); } }
 .ex-bub { position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 1; padding: 9px 16px; border-radius: 16px; background: var(--white); font-size: 15px; line-height: 22px; font-weight: 700; letter-spacing: var(--tracking-wider); color: #1C2433; white-space: nowrap;
   box-shadow: 0 10px 24px -14px rgba(20, 42, 99, .5); translate: -50% 0; opacity: 0; transform: translateY(8px) scale(.9); transform-origin: 50% 100%; transition: opacity .25s, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
@@ -1424,10 +1434,16 @@ main.is-swapping { animation: mp-swap .35s ease; }
   .ex-fig .ex-bub { bottom: calc(100% + var(--by, 12px)); translate: calc(-50% + var(--bx, 0px)) 0; }
   .ex-fig:first-child .ex-bub, .ex-fig:last-child .ex-bub { translate: var(--bx, 0px) 0; }
   .ex-fig:nth-child(1) { --by: 12px; } .ex-fig:nth-child(2) { --by: 78px; --bx: 40px; } .ex-fig:nth-child(3) { --by: 12px; --bx: 30px; }
-  .ex-fig:nth-child(4) { --by: 26px; --bx: clamp(-60px, calc(9.6vw - 158px), -20px); } .ex-fig:nth-child(5) { --by: 16px; --bx: 30px; } .ex-fig:nth-child(6) { --by: 58px; }
+  .ex-fig:nth-child(4) { --by: 26px; --bx: clamp(-60px, calc(9.6vw - 158px), -20px); } .ex-fig:nth-child(5) { --by: 16px; --bx: 30px; } .ex-fig:nth-child(6) { --by: 84px; }   /* 12-14 主管泡泡再往上（原 58px） */
 }
 /* 資訊人員的動作圖比其他人矮（479／574），泡泡改從頭頂起算，不要懸在半空 */
 .ex-fig:nth-child(3) .ex-bub { bottom: calc(479 / 574 * 100% + var(--by, 10px)); }
+/* 12-14 第二輪換回走路姿勢時，工程師變高、泡泡要跟著頭頂往上；採購、財務的泡泡也一起往上，維持「財務＞採購＞工程師」的高低順序 */
+.ex-stage.is-r2 .ex-fig:nth-child(3) .ex-bub { bottom: calc(100% + 12px); }
+@media (min-width: 768px) {
+  .ex-stage.is-r2 .ex-fig:nth-child(4) { --by: 74px; --bx: -20px; }   /* 第二輪客服泡泡較低，採購不必往左避開；窄螢幕也不偏左，才不會碰到財務 */
+  .ex-stage.is-r2 .ex-fig:nth-child(2) { --by: 96px; }   /* 使用者要求下移（原 124px） */
+}
 .ex-fig:first-child .ex-bub { left: 0; translate: 0 0; --tail: 40px; }
 .ex-fig:last-child .ex-bub { left: auto; right: 0; translate: 0 0; --tail: calc(100% - 40px); }
 @media (max-width: 767px) {
@@ -2309,8 +2325,8 @@ main.is-swapping { animation: mp-swap .35s ease; }
     const hadShown = shown.length; shown.forEach(f => f.classList.remove('is-say')); shown = [];
     const go = () => {
       let wait;
-      if (wide.matches) { r = (r + 1) % ROUNDS.length; ROUNDS[r].forEach((i, j) => say(i, j * 120)); wait = 3250; }   // 12-14 停留時間減半（原 6500）
-      else { n = (n + 1) % TALK.length; wait = 700 + say(n, 0) * 55 + (n === TALK.length - 1 ? 800 : 0); }   // 字越多停越久；一輪結束多停一下（12-14 全部減半，原 1400＋110／字＋1600）
+      if (wide.matches) { r = (r + 1) % ROUNDS.length; stage.classList.toggle('is-r2', r === 1); ROUNDS[r].forEach((i, j) => say(i, j * 120)); wait = 3250; }   // 12-14 停留時間減半（原 6500）
+      else { n = (n + 1) % TALK.length; stage.classList.toggle('is-r2', n >= TALK.length / 2); wait = 700 + say(n, 0) * 55 + (n === TALK.length - 1 ? 800 : 0); }   // 字越多停越久；一輪結束多停一下（12-14 全部減半，原 1400＋110／字＋1600）
       timer = setTimeout(() => { if (visible) step(); else timer = 0; }, wait);
     };
     if (hadShown && !reduce) setTimeout(go, 300); else go();   // 前一批收掉後再出下一批，不會疊在一起
