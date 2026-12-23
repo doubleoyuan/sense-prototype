@@ -2,6 +2,8 @@
 <html lang="zh-Hant-TW" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>/* 12-14 版本切換（比較用）：story＝故事版本（PO 改版）、func＝功能版本（原版）；12-23 每次開啟一律預設故事版本，只有網址 ?ver=func 會直接開功能版本 */
+(() => { const v = new URLSearchParams(location.search).get('ver'); document.documentElement.dataset.ver = v === 'func' ? 'func' : 'story'; })();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>兌換 SENSE - 跨平台兌換票券與商品｜SENSE</title>
 <meta name="description" content="為企業會員打造專屬兌換平台！在兌換 SENSE 申請兌換頁，會員用原帳號登入、以點數兌換多家票券商與生態圈商家的商品；商家也能把商品票券化，走進更多兌換平台。">
@@ -9,7 +11,7 @@
 <meta property="og:description" content="點數有了，還缺一個兌換出口；商品變成票券，走進更多兌換平台。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap">
 <link rel="stylesheet" href="shared/tokens.css">
 <style>
 /* 模組說明頁：策略 SENSE（2026-11-19 以行銷頁為底套用商品頁定案框架；文案沿用原策略頁）。
@@ -449,8 +451,8 @@ section.foot-col { gap: 0; }   /* 單一區塊的欄：標題與卡片間距沿�
 /* 2. 適合誰（11-19 改版：發牌卡片）：三張白卡（沿用 .mp-card），邊框用原本三個色塊的顏色（青、藍、鵝黃，換成同色系實色才看得到）。
    區塊進到畫面時自動依序發牌：每張從下方滑上來、落定時轉到各自角度，往右錯開、後一張蓋住前一張約 1/4，排成扇形。
    只播一次；切換身份時重發一次；減少動態效果時直接顯示排好的扇形。顏色先留在本頁（--who-*） */
-#who, #plans { --who-ink: #1C2433; --who-line-a: #BFEFF8; --who-line-b: #C9DFF5; --who-line-c: #FFE9A8; }
-[data-theme="dark"] #who, [data-theme="dark"] #plans { --who-ink: var(--alt-ink); --who-line-a: rgba(64, 215, 240, .45); --who-line-b: rgba(111, 178, 255, .45); --who-line-c: rgba(255, 214, 90, .45); }
+#who, #plans, #which { --who-ink: #1C2433; --who-line-a: #BFEFF8; --who-line-b: #C9DFF5; --who-line-c: #FFE9A8; }
+[data-theme="dark"] #who, [data-theme="dark"] #plans, [data-theme="dark"] #which { --who-ink: var(--alt-ink); --who-line-a: rgba(64, 215, 240, .45); --who-line-b: rgba(111, 178, 255, .45); --who-line-c: rgba(255, 214, 90, .45); }
 .who-deal { position: relative; width: 880px; max-width: 100%; height: 520px; margin: 0 auto; }   /* 11-19 卡片改直式 3:4 */
 .who-dcard { position: absolute; top: 0; box-sizing: border-box; width: 340px; aspect-ratio: 3 / 4; padding: 36px;
   display: flex; flex-direction: column; justify-content: space-between; border: 2px solid var(--who-line-a);
@@ -485,8 +487,8 @@ section.foot-col { gap: 0; }   /* 單一區塊的欄：標題與卡片間距沿�
 @media (max-width: 1079px) { .who-num { font-size: 44px; margin-bottom: 20px; } }
 /* 卡片配色（11-19，參考手牌配色；1、3 已改淺色調）：每張不同的實心底色、和白色背景拉開；細框（1px 半透明白）＋頂部淡淡的反光漸層，做出玻璃片的感覺。
    第一張深靛藍、第二張品牌橘（重點）、第三張更深的夜藍；深色卡上文字白，橘卡上文字深色 */
-#who, #plans, .ex-flow { --card-a: #D3DEF4; --card-b: var(--cta-orange); --card-c: #F8F9FC; }   /* 11-19：1、3 淺色調並拉開對比——1 較深的淺藍、3 接近白的淺灰；2 維持品牌橘 */
-[data-theme="dark"] #who, [data-theme="dark"] #plans, [data-theme="dark"] .ex-flow { --card-a: #24346E; --card-c: #1A2350; }
+#who, #plans, #which, .ex-flow { --card-a: #D3DEF4; --card-b: var(--cta-orange); --card-c: #F8F9FC; }   /* 11-19：1、3 淺色調並拉開對比——1 較深的淺藍、3 接近白的淺灰；2 維持品牌橘 */
+[data-theme="dark"] #who, [data-theme="dark"] #plans, [data-theme="dark"] #which, [data-theme="dark"] .ex-flow { --card-a: #24346E; --card-c: #1A2350; }
 .who-dcard.mp-card { border: 1px solid rgba(31, 42, 107, .1); color: var(--who-ink);
   background: linear-gradient(160deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, 0) 38%), var(--card-a);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 24px 40px -24px rgba(16, 22, 61, .55); }
@@ -851,7 +853,7 @@ section.foot-col { gap: 0; }   /* 單一區塊的欄：標題與卡片間距沿�
 /* 三個方案（12-10）：單一商家視角，一頁依序介紹三種用法。元件留在本頁（ex-*）
    入口卡：點了捲到對應方案；方案區塊：說明、適合誰、流程（01 用動畫，02、03 用步驟列）、方案專屬內容、行動按鈕 */
 html { scroll-behavior: smooth; }
-.ex-plan-sec, #plans { scroll-margin-top: 80px; }
+.ex-plan-sec, #plans, #which { scroll-margin-top: 80px; }
 /* 三個方案入口（12-10 改用說明頁的發牌卡片 .who-dcard，配色與商品／行銷／策略頁相同）：整張卡可點，捲到對應方案 */
 .ex-deal .who-dcard { text-decoration: none; cursor: pointer; }
 .ex-deal .who-dcard:focus-visible { outline: 2px solid var(--cta-orange); outline-offset: 4px; }
@@ -954,10 +956,35 @@ html { scroll-behavior: smooth; }
 .ex-reach-card::before { display: none; }   /* 12-11 方案 03 卡片先不放光暈（試過左上鵝黃、右下淡綠、左上綠） */
 .ex-flow-card > * { position: relative; z-index: 1; }   /* 12-11 光暈與光條當背景：內容一律疊在上面，不另外留高度 */
 .ex-flow-card::before { z-index: 0; }
-.ex-sub.ex-flow-sub { position: relative; z-index: 1; margin: 0 0 24px; }   /* 12-11 標題移到卡片外，樣式同「看看已上線的兌換平台」(.ex-sub)，對齊卡片左緣 */
+.ex-sub.ex-flow-sub { position: relative; z-index: 1; margin: 0 0 24px; }
+/* 12-14 故事版：「其實你只需要做一件事」與三張卡片移進流程色帶，和「票券和費用怎麼走」共用背景 */
+.ex-flow-stage > .ex-turn, .ex-flow-stage > .ex-solve { position: relative; z-index: 1; }
+.ex-flow-stage > .ex-turn { margin: 0 0 24px; }
+.ex-flow-stage > .ex-solve { margin: 0 0 120px; }   /* 12-14 和「票券和費用怎麼走」拉開（原 64px） */
+/* 12-14 三張卡片改成參考圖樣式：上方大圓角拱門、上圖下文、文字置中，不放 CTA；插圖為使用者提供的彩色等角插圖（透明底 webp） */
+.ex-flow-stage > .ex-solve li { align-items: center; gap: 10px; padding: 56px 28px 36px; text-align: center; border-radius: 80px 80px var(--r-20) var(--r-20); }
+.ex-flow-stage > .ex-solve .ex-q { align-self: center; text-align: center; text-decoration: none; }   /* 12-14 問句置中、拿掉刪除線 */
+.ex-solve-pic { display: block; width: 100%; height: 220px; margin-bottom: 14px; object-fit: contain; }
+/* 12-14 白卡從插圖頂端往下 60px 開始（原 110px，使用者要卡片加高），插圖上緣超出卡片 */
+.ex-flow-stage > .ex-solve li { margin-top: 60px; padding-top: 0; }
+.ex-flow-stage > .ex-solve .ex-solve-pic { margin-top: -60px; }
+/* 12-14 插圖上下緩慢漂浮（5 秒一個來回，三張錯開，不會同時起落）；減少動態效果時停住 */
+.ex-solve-pic { animation: ex-float 5s ease-in-out infinite; }
+.ex-solve li:nth-child(2) .ex-solve-pic { animation-delay: -1.7s; } .ex-solve li:nth-child(3) .ex-solve-pic { animation-delay: -3.4s; }
+@keyframes ex-float { 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .ex-solve-pic { animation: none; } }
+/* 12-14 三張卡片之間不留間距、黏在一起，相鄰共用一條框線 */
+.ex-flow-stage > .ex-solve { gap: 0; }
+.ex-flow-stage > .ex-solve li + li { margin-left: -1px; }
+.ex-flow-stage > .ex-solve li:not(:first-child) { border-bottom-left-radius: 0; }   /* 相接處下方不留圓角，只保留最外側兩角 */
+.ex-flow-stage > .ex-solve li:not(:last-child) { border-bottom-right-radius: 0; }
+/* 12-14 故事版：Plan 01 整段（標題、卡片、流程、步驟、按鈕）包進同一塊灰色背景；內層色帶不再另外上色，三角形改成可超出色帶 */
+[data-ver="story"] #plan-1 { background: var(--mp-band); }
+[data-ver="story"] #plan-1 .ex-flow-band { padding-top: 0; padding-bottom: 40px; overflow: visible; background: none; }
+[data-ver="story"] #plan-1 .mp-head, [data-ver="story"] #plan-1 .ex-flow-band ~ * { position: relative; z-index: 1; }   /* 12-11 標題移到卡片外，樣式同「看看已上線的兌換平台」(.ex-sub)，對齊卡片左緣 */
 [data-theme="dark"] .ex-flow-card::before { opacity: .55; }
 .ex-flow-stage > .ex-flow-note { position: relative; z-index: 1; margin: 14px 8px 0 0; text-align: right; font-size: 12px; line-height: 20px; color: color-mix(in srgb, var(--alt-ink-soft) 65%, transparent); }   /* 12-11 移到卡片外的右下方；靠右、縮小、調淡 */
-.ex-flow-band { --ex-geo-mint: #A6E3C4; --ex-geo-mint-pale: #F1FBF5; --ex-geo-pink: #F8C6D6; --ex-geo-pink-pale: #FFF2F6; }   /* 12-11 三角形漸層：薄荷淡綠→白綠、淡粉紅→白粉；tokens 尚無這兩色，先留在本頁 */
+.ex-flow-band { --ex-geo-mint: #A6E3C4; --ex-geo-mint-pale: #F1FBF5; --ex-geo-pink: #F8C6D6; --ex-geo-pink-pale: #FFF2F6; --ex-geo-amber: color-mix(in srgb, var(--toast-line) 45%, var(--white)); --ex-geo-amber-pale: color-mix(in srgb, var(--toast-line) 8%, var(--white)); }   /* 12-14 加淡黃（由 --toast-line 加白調出），給六步驟區的三角形用；12-11 三角形漸層：薄荷淡綠→白綠、淡粉紅→白粉；tokens 尚無這兩色，先留在本頁 */
 .ex-flow-geo .ex-geo-defs { position: absolute; width: 0; height: 0; }
 .ex-flow-geo span { position: absolute; }
 /* 圓角三角形：SVG 多邊形加同色粗描邊（圓角接合）；平面慢速旋轉 */
@@ -971,6 +998,21 @@ html { scroll-behavior: smooth; }
 .ex-flow-geo .g3 svg { animation-duration: 70s; animation-delay: -20s; }
 .ex-flow-geo .g3 polygon { fill: url(#exg-pink); stroke: url(#exg-pink); }
 [data-theme="dark"] .ex-flow-geo span svg { opacity: .35; }
+/* 12-14 故事版 Plan 01 六步驟區的襯底圖形：比照上方流程區的三角形（同樣的漸層、模糊、慢速旋轉），改用兩個圓形＋一個三角形；
+   容器高度 0、放在步驟小標題前，圖形以小標題頂端為基準往下排 */
+.ex-steps-geo { height: 0; }
+[data-ver="story"] #plan-1 .ex-steps-geo, [data-ver="story"] #plan-3 .ex-steps-geo { z-index: 0; }   /* 12-23 Plan 03 四步驟也加同一組襯底圖形 */
+#plan-3 .ex-steps-geo .g6 { top: 575px; }   /* 綠圓放在第 04 步文字下方，不疊在文字上 */
+[data-ver="story"] #plan-1 .ex-flow-geo .g3 { left: 470px; }   /* 12-14 粉紅三角形移到「其實你只需要做一件事：把序號發出去」句子之後（句子約 420px 寬） */   /* 12-14 圖形墊在流程卡、註記、步驟後面（粉紅圓上移到流程卡下方後會碰到註記） */
+.ex-steps-geo circle { stroke: none; }
+.ex-steps-geo .g4 { right: -130px; top: -130px; width: 270px; height: 270px; }
+.ex-steps-geo .g4 circle { fill: url(#exg-pink); }
+.ex-steps-geo .g4 svg { animation-duration: 90s; }
+.ex-steps-geo .g5 { left: -160px; top: 330px; width: 250px; height: 230px; transform: rotate(150deg); }
+.ex-steps-geo .g5 polygon { fill: url(#exg-amber); stroke: url(#exg-amber); }   /* 12-14 由藍改淡黃 */
+.ex-steps-geo .g5 svg { animation-duration: 75s; animation-direction: reverse; animation-delay: -30s; }
+.ex-steps-geo .g6 { left: 76%; top: 560px; width: 110px; height: 110px; }
+.ex-steps-geo .g6 circle { fill: url(#exg-mint); }
 @keyframes ex-geo-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ex-flow-geo span svg { animation: none; } }
 @media (max-width: 767px) {
@@ -979,10 +1021,23 @@ html { scroll-behavior: smooth; }
   .ex-flow-band { --sec-pad: 20px; }   /* 手機區塊內距 20 */
   .ex-flow-card { padding: 24px 20px; }
   .ex-sub.ex-flow-sub { margin: 0 0 16px; }
+  .ex-flow-stage > .ex-turn { margin: 0 0 20px; }
+  .ex-flow-stage > .ex-solve { margin: 0 0 64px; }   /* 原 40px */
+  .ex-flow-stage > .ex-solve li { padding: 40px 20px 24px; border-radius: 56px 56px var(--r-20) var(--r-20); }
+  .ex-solve-pic { height: 180px; }
+  .ex-flow-stage > .ex-solve li { margin-top: 50px; padding-top: 0; }
+  .ex-flow-stage > .ex-solve { gap: 12px; }
+  .ex-flow-stage > .ex-solve li:nth-child(n) { border-bottom-left-radius: var(--r-20); border-bottom-right-radius: var(--r-20); }   /* 手機直排各自分開，四角圓角還原 */   /* 手機直排：插圖會超出卡片上緣，卡片之間仍需留距離 */
+  .ex-flow-stage > .ex-solve li + li { margin: 50px 0 0; }
+  .ex-flow-stage > .ex-solve .ex-solve-pic { margin-top: -50px; }
   .ex-flow-geo .g1 { left: -90px; width: 160px; height: 150px; }
   .ex-flow-geo .g2 { right: -100px; width: 180px; height: 170px; }
   .ex-flow-geo .g3 { top: -60px; width: 110px; height: 100px; }
   .ex-flow-geo span svg { filter: blur(5px); }
+  [data-ver="story"] #plan-1 .ex-flow-geo .g3 { left: auto; right: -30px; }   /* 手機句子佔滿整行，三角形改靠右 */
+  .ex-steps-geo .g4 { right: -80px; top: -40px; width: 150px; height: 150px; }
+  .ex-steps-geo .g5 { left: -90px; top: 340px; width: 150px; height: 140px; }
+  .ex-steps-geo .g6 { left: auto; right: -16px; top: 420px; width: 80px; height: 80px; }
 }
 /* 步驟列動態（12-10 定案 A）：大虛線圓交疊，依序浮現後錯開成斜階梯（參考網站的效果，改成自動播放）。
    進入畫面約 40% 時自動播放一次，不綁捲動；只在桌機（1024 以上）套用，平板與手機維持直式列表。 */
@@ -1173,8 +1228,138 @@ main.is-swapping { animation: mp-swap .35s ease; }
   background: var(--st-scene); }
 .st-art { inset: 10% 8%; }
 .st-nav.prev { left: 12px; } .st-nav.next { right: 12px; }
+/* 12-14 品牌方區塊：沿用 Plan 02 播放器外框（不含上方步驟頁籤、不含數字列），4 步：開店 → 電商 → 自發禮券 → 換個做法。
+   右側是「品牌方」聊天視窗，每一步多一組對話（舊的往上推），第 4 步出現結論與「上架兌換 SENSE」標籤 */
+.ex-bridge-lines .mp-eyebrow { margin-bottom: 4px; }
+/* 12-14 故事版：Plan 03 的流程與四步驟整段灰底（比照 Plan 01），內層色帶不另外上色；小標與標題在上方品牌方區塊 */
+[data-ver="story"] #plan-3 { background: var(--mp-band); }   /* 品牌方區塊維持白底（使用者指定不共用灰底） */
+[data-ver="story"] #plan-3 .ex-reach-band { padding-top: 0; padding-bottom: 40px; overflow: visible; background: none; }
+[data-ver="story"] #plan-3 .ex-flow-band ~ * { position: relative; z-index: 1; }
+/* 12-23 Plan 01 費用區與 Plan 03 觸及區（已取代原流程圖）：
+   A「兌換後才結算費用」：Plan 01 費用只講一件事——企業依實際兌換張數付費；數字與長條為示意，進入畫面時跑數字、長條填滿
+   B「商品票券化，走進更多平台」：Plan 03 改講多了哪些客人；同心圓由內往外依序出現，右側清單同步亮起 */
+.ex-trial { position: relative; z-index: 1; margin-top: 64px; }
+.ex-trial-tag { display: inline-block; margin: 0 0 10px; padding: 2px 10px; border-radius: var(--r-30); font-size: 12px; line-height: 20px; font-weight: 700; letter-spacing: var(--tracking-wider);
+  color: var(--cta-orange); background: color-mix(in srgb, var(--cta-orange) 12%, transparent); }
+.ex-trial .ex-sub { margin: 0 0 24px; }
+.ex-flow-stage > .ex-pay { position: relative; z-index: 1; }   /* 12-23 取代原「票券和費用怎麼走」流程圖，放在原本的色帶裡 */
+#plan-1 .ex-pay .ex-flow-card { background: linear-gradient(135deg, color-mix(in srgb, var(--alt-card) 60%, transparent) 0%, color-mix(in srgb, var(--alt-card) 22%, transparent) 55%, color-mix(in srgb, var(--alt-card) 38%, transparent) 100%); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  border: 1.5px solid var(--white); box-shadow: inset 0 1px 0 var(--white), inset 0 0 24px color-mix(in srgb, var(--white) 70%, transparent), 0 30px 60px -30px rgba(20, 42, 99, .3); }   /* 12-23 費用卡改為半透明玻璃質感：斜向漸層半透明底＋背景模糊＋白色邊框、上緣高光與內緣白光（淺色加強） */
+#plan-1 .ex-pay::before, #plan-1 .ex-pay::after { content: ''; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; filter: blur(36px); }   /* 12-23 玻璃卡後方光斑：讓半透明與背景模糊看得出來 */
+#plan-1 .ex-pay::before { left: 18%; bottom: -36px; width: 300px; height: 180px; background: color-mix(in srgb, var(--mod-product) 45%, transparent); }   /* 左下藍 */
+#plan-1 .ex-pay::after { right: 12%; top: 28px; width: 260px; height: 200px; background: color-mix(in srgb, var(--ex-geo-pink) 70%, transparent); }   /* 右上粉紅 */
+@media (max-width: 767px) { #plan-1 .ex-pay::before { left: -10%; bottom: 40px; width: 200px; height: 160px; } #plan-1 .ex-pay::after { right: -10%; top: 60px; width: 180px; height: 180px; } }
+[data-theme="dark"] #plan-1 .ex-pay .ex-flow-card { background: color-mix(in srgb, var(--alt-card) 55%, transparent); border-width: 1px; border-color: color-mix(in srgb, var(--white) 12%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 14%, transparent), 0 30px 60px -30px rgba(0, 0, 0, .5); }
+#plan-3 .ex-reach2 { margin-top: 0; }
+#plan-3 .ex-flow-card.ex-reach-card { padding: 40px 0 0; overflow: visible; border-radius: 0; background: transparent; box-shadow: none; }   /* 12-23 取消卡片樣式，區塊直接透明呈現在色帶上 */
+@media (max-width: 767px) { #plan-3 .ex-flow-card.ex-reach-card { padding-top: 24px; } }   /* 12-23 標題與同心圓間距：桌機 40、手機 24（沿用原卡片內距） */   /* 12-23 取代原 Plan 03 流程卡，放回原本的色帶（功能版灰底＋三角形；故事版沿用整段灰底，三角形也顯示） */
+.ex-trial .ex-flow-note { margin: 14px 8px 0 0; text-align: right; font-size: 12px; line-height: 20px; color: color-mix(in srgb, var(--alt-ink-soft) 65%, transparent); }
+/* A：三個數字＋箭頭，下方長條 */
+.ex-pay-stats { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: center; }
+.ex-pay-stat { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.ex-pay-stat > span { font-size: 14px; line-height: 22px; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); }
+.ex-pay-stat b { font-family: "Roboto Condensed", sans-serif; font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -.02em; color: var(--alt-ink); font-variant-numeric: tabular-nums; }
+.ex-pay-stat b small { margin-left: 4px; font-family: inherit; font-size: 20px; font-weight: 700; letter-spacing: 0; }
+.ex-pay-stat.is-use b { color: var(--mp-accent); }
+.ex-pay-stat.is-pay b { color: var(--cta-orange); }
+.ex-pay-arrow { display: block; width: 24px; height: 24px; margin: 0 auto; fill: none; stroke: color-mix(in srgb, var(--alt-ink-soft) 45%, transparent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ex-pay-bar { position: relative; display: flex; height: 44px; margin-top: 40px; border-radius: var(--r-10); overflow: hidden; background: color-mix(in srgb, var(--alt-ink-soft) 8%, transparent); }
+.ex-pay-bar i { display: flex; align-items: center; padding: 0 16px; white-space: nowrap; font-style: normal; font-size: 14px; line-height: 22px; font-weight: 700; letter-spacing: var(--tracking-wider); }
+.ex-pay-bar .on { width: 32%; color: #FFFFFF; background: var(--cta-orange); transform-origin: left center; }
+.ex-pay-bar .off { flex: 1; justify-content: flex-start; color: var(--alt-ink-soft);   /* 12-23 靠左，跟著橘色條右緣移動 */
+ 
+  background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--alt-ink-soft) 7%, transparent) 8px 16px); }
+.ex-pay-legend { display: none; margin: 8px 0 0; font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: var(--tracking-wider); }
+.ex-pay-legend .on { color: var(--cta-orange); } .ex-pay-legend .off { color: var(--alt-ink-soft); text-align: right; }
+.ex-pay.is-ready .ex-pay-bar .on { transform: scaleX(0); }
+.ex-pay.is-ready .ex-pay-bar i > span { display: inline-block; opacity: 0; transform: translateY(10px); }   /* 12-23 橘底先長出來，文字等橘底到位後才由下往上淡入 */
+.ex-pay.is-ready.is-in .ex-pay-bar .on { transform: none; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1) .9s; }
+.ex-pay.is-ready.is-in .ex-pay-bar i > span { opacity: 1; transform: none; transition: opacity .5s ease 2.1s, transform .6s cubic-bezier(.2, .8, .2, 1) 2.1s; }
+/* B：同心圓＋清單 */
+.ex-ring-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.ex-rings { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto; }
+.ex-ring { position: absolute; left: 50%; top: 50%; width: var(--d); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background: color-mix(in srgb, var(--mp-accent) var(--a), transparent); border: 1.5px dashed color-mix(in srgb, var(--mp-accent) 35%, transparent); }
+.ex-ring > b { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); padding: 3px 12px; border-radius: var(--r-30); white-space: nowrap;
+  font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: var(--tracking-wider); color: var(--mp-accent); background: var(--alt-card); box-shadow: 0 6px 16px -8px rgba(20, 42, 99, .35); }
+.ex-ring.r1 { --d: 100%; --a: 5%; } .ex-ring.r2 { --d: 74%; --a: 7%; } .ex-ring.r3 { --d: 48%; --a: 10%; }
+.ex-ring.r0 { --d: 24%; display: grid; place-items: center; align-content: center; gap: 2px; border: 0; text-align: center;
+  background: var(--cta-orange); box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--cta-orange) 70%, transparent); }
+.ex-ring.r0 > b { position: static; transform: none; padding: 0; background: none; box-shadow: none; font-size: 16px; line-height: 22px; color: #FFFFFF; }
+.ex-ring.r0 > span { font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: var(--tracking-wider); color: rgba(255, 255, 255, .85); }
+/* 12-23 「你的商品」圓外不斷往外擴散的圓形框線：一次一圈，從圓的外緣（24%）擴到最外圈大小（100%），邊擴邊淡出；
+   放在所有圓圈底下，不會壓到圈上的標籤 */
+.ex-ripple { position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  border: 1.5px solid color-mix(in srgb, var(--mp-accent) 75%, transparent); animation: ex-ripple 6s cubic-bezier(.2, .6, .35, 1) infinite; }   /* 12-23 品牌寶藍（同圈上標籤字色）、6 秒一圈 */
+@keyframes ex-ripple { 0% { width: 24%; opacity: .9; } 45% { opacity: .55; } 85%, 100% { width: 116%; opacity: 0; } }   /* 12-23 一次只有一圈：擴到最外圈之外（116%）完全消失後，留一小段空白，下一圈才從中心出現 */
+@media (prefers-reduced-motion: reduce) { .ex-ripple { display: none; } }
+/* 12-23 擴散動畫（B 柔光波，使用者選定）：細線換成一圈淡淡的光帶（外緣最亮、往內漸透明）＋外圍淡寶藍光暈，冒出時亮起、往外擴散時變淡 */
+.ex-reach2.is-wave .ex-ripple { border: 0;
+  background: radial-gradient(circle closest-side, transparent 62%, color-mix(in srgb, var(--mp-accent) 1%, transparent) 80%, color-mix(in srgb, var(--mp-accent) 7%, transparent) 96%, color-mix(in srgb, var(--mp-accent) 14%, transparent) 99%, transparent 100%);   /* 12-23 依使用者要求逐步調淡（10／45／75% → 4／20／38% → 2／12／24% → 1／7／14%），避免疊在淡藍底上顯得髒 */
+  box-shadow: 0 0 22px 2px color-mix(in srgb, var(--mp-accent) 4%, transparent);
+  animation-name: ex-wave; animation-duration: 6s; }
+@keyframes ex-wave { 0% { width: 24%; opacity: 0; } 6% { opacity: 1; } 45% { opacity: .6; } 85%, 100% { width: 116%; opacity: 0; } }
+.ex-ring-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.ex-ring-lead { margin: 0 0 8px; font-size: 14px; line-height: 22px; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); }
+.ex-ring-list li { display: grid; grid-template-columns: 28px 1fr; gap: 2px 12px; padding: 14px 18px; border-radius: var(--r-20); background: color-mix(in srgb, var(--mp-accent) 5%, transparent); }
+.ex-ring-list li > i { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-style: normal;
+  font-family: "Roboto Condensed", sans-serif; font-size: 14px; font-weight: 700; color: #FFFFFF; background: var(--mp-accent); }
+.ex-ring-list b { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: var(--tracking-wider); color: var(--alt-ink); }
+.ex-ring-list span { font-size: 14px; line-height: 22px; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); }
+.ex-reach2.is-ready .ex-ring, .ex-reach2.is-ready .ex-ring-list li { opacity: 0; }
+.ex-reach2.is-ready .ex-ring { transform: translate(-50%, -50%) scale(.7); }
+.ex-reach2.is-ready .ex-ring-list li { transform: translateY(12px); }
+.ex-reach2.is-ready.is-in .ex-ring { opacity: 1; transform: translate(-50%, -50%); transition: opacity .6s calc(var(--k) * .55s), transform .9s cubic-bezier(.2, .8, .2, 1) calc(var(--k) * .55s); }
+.ex-reach2.is-ready.is-in .ex-ring-list li { opacity: 1; transform: none; transition: opacity .5s calc(var(--k) * .55s), transform .6s cubic-bezier(.2, .8, .2, 1) calc(var(--k) * .55s); }
+@media (prefers-reduced-motion: reduce) {
+  .ex-pay.is-ready .ex-pay-bar .on, .ex-pay.is-ready .ex-pay-bar i > span, .ex-reach2.is-ready .ex-ring, .ex-reach2.is-ready .ex-ring-list li { opacity: 1; transform: none; transition: none; }
+  .ex-reach2.is-ready .ex-ring { transform: translate(-50%, -50%); } }
+@media (max-width: 767px) {
+  .ex-trial { margin-top: 48px; }
+  .ex-pay-stats { grid-template-columns: 1fr; gap: 4px; }
+  .ex-pay-arrow { transform: rotate(90deg); }
+  .ex-pay-stat b { font-size: 48px; }
+  .ex-pay-bar { margin-top: 24px; height: 40px; }
+  .ex-pay-bar { height: 16px; } .ex-pay-bar i { font-size: 0; }   /* 手機長條太窄放不下字，改在下方另列說明 */
+  .ex-pay-legend { display: flex; flex-direction: column; gap: 2px; } .ex-pay-legend .off { text-align: left; }   /* 兩句說明較長，手機上下排 */
+  .ex-ring-card { grid-template-columns: 1fr; gap: 32px; }
+  .ex-rings { max-width: 320px; }
+  .ex-ring > b { font-size: 12px; padding: 2px 10px; }
+  .ex-ring.r0 > b { font-size: 14px; } .ex-ring.r0 > span { display: none; }
+}
+.st.st-brand { grid-template-rows: 1fr auto 1fr; grid-template-areas: ". scene" "copy scene" ". scene"; }   /* 12-14 不切換步驟：左側固定顯示「換個做法」，沒有進度條與箭頭 */
+.st.st-brand { min-height: 600px; } .st-brand .st-scene { min-height: 0; }   /* 跨列的 min-height 會被平均灌進 1fr 列、整塊變太高；改成限制外框高度 */
+.st-brand .st-copy { margin-bottom: 0; }
+.st-brand .st-panel .ex-who { margin-bottom: 10px; }
+.st-brand .st-panel .ex-answer-list { margin-top: 4px; }
+.ex-bchat { position: absolute; left: 8%; top: 0; width: 64%; height: 84%; display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 16px; border-radius: 22px;
+  background: var(--alt-card); box-shadow: 0 24px 48px -24px rgba(20, 42, 99, .3); }
+.ex-bchat-msgs { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; }
+.ex-bmsg { display: none; max-width: 88%; margin: 0; padding: 8px 12px; font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: var(--tracking-wider); }
+.ex-bmsg.is-on { display: block; }
+.ex-bmsg.is-new { animation: ex-pop .4s cubic-bezier(.3, 1.2, .5, 1) var(--dl, 0s) both; }
+.ex-bmsg b { display: block; margin-bottom: 2px; font-size: 11px; line-height: 16px; font-weight: 700; color: var(--alt-ink-soft); }
+.ex-bmsg.them { align-self: flex-start; background: var(--mp-seg); color: var(--alt-ink); border-radius: 16px 16px 16px 5px; }
+/* 12-14 修正：只有最後一句是「品牌方自己」說的；右側灰色小泡泡是聽完之後的心聲，不是品牌方在對話 */
+.ex-bmsg.think { align-self: flex-end; background: none; border: 1px solid var(--alt-line); color: var(--alt-ink-soft); border-radius: 16px; font-size: 12px; }
+.ex-bmsg.them.is-end { background: color-mix(in srgb, var(--cta-orange) 18%, var(--alt-card)); font-weight: 700; }
+.ex-bmsg.is-end b { color: var(--cta-orange); }   /* 12-14 開場句改成和心聲同樣式（靠右灰框） */
+.ex-bchip { position: absolute; right: 4%; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 16px; background: var(--alt-card);
+  box-shadow: 0 10px 24px -10px rgba(20, 42, 99, .35); font-size: 13px; line-height: 20px; font-weight: 700; letter-spacing: var(--tracking-wider); color: var(--alt-ink); white-space: nowrap;
+  opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
+.ex-bchip svg { width: 14px; height: 14px; flex: none; fill: none; stroke: #1F8C88; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.st-brand.is-chip .ex-bchip { opacity: 1; transform: none; transition: opacity .4s, transform .5s cubic-bezier(.3, 1.2, .5, 1); }
+/* 12-14 三個重點：一開始隱藏在下方，區塊進入畫面時依序由下往上推、淡入；勾勾改品牌橘 */
+.st-brand .ex-answer-list svg { stroke: var(--cta-orange); }
+.st-brand .ex-answer-list li { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.st-brand .ex-answer-list li:nth-child(2) { transition-delay: .5s; } .st-brand .ex-answer-list li:nth-child(3) { transition-delay: 1s; }
+.st-brand.is-in .ex-answer-list li { opacity: 1; transform: none; }
+.st-brand.is-paused .ex-bmsg, .st-brand.is-paused .ex-bchip { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ex-bmsg.is-new { animation: none; } .ex-bchip, .st-brand .ex-answer-list li { transition: none !important; } .st-brand .ex-answer-list li { opacity: 1; transform: none; } }
 @media (max-width: 1079px) {
   .st { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "bars" "scene" "prog" "copy" "foot"; }
+  .st.st-brand { min-height: 0; grid-template-rows: auto; grid-template-areas: "scene" "copy"; }
+  .st-brand .st-copy { margin: 28px 32px; }
   .st-prog { margin: 24px 40px 16px; }   /* 單欄時進度條和說明卡之間留 16px */
   .st-foot { margin-bottom: 28px; }       /* 曝光／成交下方留白，不貼著面板底 */
   /* 窄一點的寬度：分頁改成上下兩行（步驟名稱在上、編號在下），平均分配寬度，不會一個字一行 */
@@ -1194,6 +1379,10 @@ main.is-swapping { animation: mp-swap .35s ease; }
   .st-art { inset: 6% 4%; }
   .st-copy { margin: 0 16px; min-height: 0; }
   .st-panel { padding: 22px 22px 24px; border-radius: 22px; }
+  .ex-bchat { left: 4%; top: 2%; width: 74%; height: 82%; gap: 6px; padding: 10px 10px 8px; border-radius: 16px; }
+  .ex-bchat-msgs { gap: 5px; } .ex-bmsg { padding: 5px 9px; font-size: 11px; line-height: 16px; } .ex-bmsg b { font-size: 9px; line-height: 13px; } .ex-bmsg.think { font-size: 10px; }
+  .st-brand .st-copy { margin: 20px 16px; }
+  .ex-bchip { bottom: 2%; padding: 5px 9px; font-size: 10px; line-height: 15px; border-radius: 12px; } .ex-bchip svg { width: 11px; height: 11px; }
   .st-panel h3 { font-size: 20px; }
   .st-panel p { font-size: 14px; line-height: 25px; }
   .st-foot { margin: 14px 16px 26px; padding-left: 22px; }
@@ -1282,6 +1471,134 @@ main.is-swapping { animation: mp-swap .35s ease; }
 .mp-grid2.pc-arc { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .pc-arc.is-drag { cursor: grabbing; }
 .pc-arc.is-drag .mp-item { transition: opacity .2s ease; }
+
+/* ===== 12-11 PO 改版試做：先講痛點情境，再給方案（module-exchange-po.html 專用） ===== */
+#brand, #which, #book { scroll-margin-top: 80px; }
+.ex-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.ex-story { display: flex; flex-direction: column; gap: 20px; padding: 32px; border: 1px solid var(--alt-line); box-shadow: 0 24px 48px -32px rgba(20, 42, 99, .35); }
+.ex-who { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: .14em; color: var(--mp-accent); }
+.ex-open { margin: 0; font-size: 17px; line-height: 30px; font-weight: 600; letter-spacing: var(--tracking-wider); color: var(--alt-ink); }
+.ex-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
+/* 一格一格出現：卡片進入畫面後依序淡入；最後一格多停一下 */
+.ex-line { display: flex; flex-direction: column; gap: 6px; opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--k) * .5s); }
+.ex-line.is-last { transition-delay: calc(var(--k) * .5s + .8s); }
+.ex-story.is-in .ex-line { opacity: 1; transform: none; }
+.ex-spk { align-self: flex-start; padding: 2px 10px; border-radius: var(--r-30); font-size: 12px; line-height: 20px; font-weight: 700; letter-spacing: var(--tracking-wider); background: var(--mp-seg); color: var(--alt-ink-soft); }
+.ex-line.is-self .ex-spk { background: var(--mp-tint-strong); color: var(--mp-accent); }
+.ex-say { align-self: flex-start; max-width: 88%; margin: 0; padding: 10px 16px; border-radius: 6px 18px 18px 18px; background: var(--mp-tint-strong); font-size: 15px; line-height: 24px; font-weight: 500; letter-spacing: var(--tracking-wider); color: var(--alt-ink); }
+.ex-line.is-last .ex-say { background: color-mix(in srgb, var(--cta-orange) 14%, var(--alt-card)); }
+.ex-think { align-self: flex-end; max-width: 76%; margin: 0; padding: 8px 14px; border: 1px dashed var(--alt-line); border-radius: 18px 18px 6px 18px; font-size: 14px; line-height: 22px; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); }
+.ex-story-note { margin: 16px 0 0; text-align: right; font-size: 12px; line-height: 20px; color: color-mix(in srgb, var(--alt-ink-soft) 65%, transparent); }
+/* 12-14 故事線場景：滿版米色色塊，六位人物（使用者提供的插畫切圖，exchange-assets/story/）站成一排不浮動；
+   捲到區塊時依序換成第二套動作（*-act.png），接著頭上的泡泡輪流演出一段對話（一次一句、循環播放）。原本下方的故事卡已拿掉。 */
+.ex-stage { --ext: 0px; position: relative; overflow: hidden; padding: 72px 40px calc(120px + var(--ext)); margin-bottom: calc(var(--ext) * -1); background: #F2EFE7; }   /* 12-14 上下各加高 48px（原 24／72） */
+.ex-stage + section { position: relative; }   /* 白色大弧往下延伸、跟下一區上方的留白重疊：下一區疊在上面，內容位置不變 */
+[data-theme="dark"] .ex-stage { background: var(--mp-band); }
+.ex-stage-bg { position: absolute; inset: 0; pointer-events: none; }
+.ex-stage-bg::before { content: ""; position: absolute; left: 50%; top: calc(var(--floor, 480px) - 10px); width: max(3000px, 300%); aspect-ratio: 1; border-radius: 50%; background: var(--white); transform: translateX(-50%); }   /* 白色大弧：頂端對齊人物腳底，當成地面 */
+[data-theme="dark"] .ex-stage-bg::before { background: var(--alt-page); }   /* 大弧＝頁面底色，延伸到下一區時接得起來 */
+/* 12-14 先拿掉色塊背景（米色底＋白色大弧）；要恢復時刪掉下面這一行即可 */
+.ex-stage, [data-theme="dark"] .ex-stage, .ex-stage-bg::before, [data-theme="dark"] .ex-stage-bg::before { background: none; }
+.ex-stage-main { position: relative; z-index: 2; }
+.ex-row { display: flex; align-items: flex-end; gap: 0 clamp(24px, 3.4vw, 56px); max-width: 1180px; margin: 0 auto; padding-top: 132px; }   /* 人物間距加大，高度維持原本 */
+.ex-fig { position: relative; flex: var(--n) 1 0; min-width: 0; aspect-ratio: var(--n) / var(--h); }
+.ex-fig img { position: absolute; left: 50%; bottom: 0; height: auto; translate: -50% 0; user-select: none; -webkit-user-drag: none; }
+.ex-fig .pose-a { width: calc(var(--na) / var(--n) * 100%); }
+.ex-fig .pose-b { width: calc(var(--nb) / var(--n) * 100%); opacity: 0; }
+/* 換動作：輕彈一下，在彈起的瞬間換圖（不做交叉淡入，避免兩個姿勢疊影） */
+.ex-stage.is-act .ex-fig { animation: ex-pop .5s calc(var(--i) * .15s) both; transform-origin: 50% 100%; }
+/* 12-16 改成逐人切換：頭上有泡泡的人換成動作姿勢，泡泡消失就換回原本站姿；換的瞬間輕跳一下（說話用 ex-pop2、回來用 ex-pop，換名字才會重播）。
+   .is-live 在對話開始後加上，讓「回到站姿」的輕跳不再沿用進場時的依序延遲 */
+.ex-stage.is-act.is-live .ex-fig { animation-delay: 0s; }
+.ex-stage.is-act .ex-fig.is-say { animation: ex-pop2 .5s both; }
+.ex-stage.is-act .ex-fig .pose-a, .ex-stage.is-act .ex-fig .pose-b { transition: opacity 0s .15s; }   /* 跳到一半時換圖 */
+.ex-stage.is-act .ex-fig.is-say .pose-a { opacity: 0; }
+.ex-stage.is-act .ex-fig.is-say .pose-b { opacity: 1; }
+@keyframes ex-pop2 { 40% { transform: translateY(-4px) scale(1.01); } }
+@keyframes ex-pop { 40% { transform: translateY(-4px) scale(1.01); } }   /* 12-16 彈跳縮小（原 -10px／1.03） */
+.ex-bub { position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 1; padding: 9px 16px; border-radius: 16px; background: var(--white); font-size: 15px; line-height: 22px; font-weight: 700; letter-spacing: var(--tracking-wider); color: #1C2433; white-space: nowrap;
+  box-shadow: 0 10px 24px -14px rgba(20, 42, 99, .5); translate: -50% 0; opacity: 0; transform: translateY(8px) scale(.9); transform-origin: 50% 100%; transition: opacity .25s, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.ex-bub::after { content: ""; position: absolute; left: var(--tail, 50%); top: 100%; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: inherit; transform: rotate(45deg); }
+.ex-fig.is-say .ex-bub { opacity: 1; transform: none; }
+.ex-bub { transition: opacity .6s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }   /* 12-16 接續出現／消失：淡入淡出放慢、改成平滑曲線（原 .25s／.35s 彈跳） */
+/* 12-14 泡泡改成白底＋品牌橘框線（取代淡灰底）；尾巴補右、下兩邊框線，接上泡泡外框 */
+.ex-bub { background: var(--white); border: 1.5px solid var(--cta-orange); box-shadow: 0 4px 10px -6px rgba(20, 42, 99, .2); }   /* 12-14 陰影調淡（原 0 10px 24px -14px .5） */
+.ex-bub::after { box-sizing: border-box; border: solid var(--cta-orange); border-width: 0 1.5px 1.5px 0; }
+@media (min-width: 768px) {   /* 桌機一起出現：高度不變，泡泡上下、左右都錯開一點，相鄰的往反方向偏，彼此拉開 */
+  .ex-bub { padding: 8px 15px; line-height: 20px; }
+  .ex-fig .ex-bub { bottom: calc(100% + var(--by, 12px)); translate: calc(-50% + var(--bx, 0px)) 0; }
+  .ex-fig:first-child .ex-bub, .ex-fig:last-child .ex-bub { translate: var(--bx, 0px) 0; }
+  .ex-fig:nth-child(1) { --by: 26px; } .ex-fig:nth-child(2) { --by: 78px; --bx: 40px; } .ex-fig:nth-child(3) { --by: 12px; --bx: clamp(0px, calc(7.2vw - 74px), 30px); }   /* 12-16 窄螢幕不往右偏，避開旁邊站著的採購的頭 */
+  .ex-fig:nth-child(4) { --by: 26px; --bx: clamp(-60px, calc(9.6vw - 158px), -20px); } .ex-fig:nth-child(5) { --by: 16px; --bx: 30px; } .ex-fig:nth-child(6) { --by: 84px; }   /* 12-14 主管泡泡再往上（原 58px） */
+}
+/* 資訊人員的動作圖比其他人矮（479／574），泡泡改從頭頂起算，不要懸在半空 */
+.ex-fig:nth-child(3) .ex-bub { bottom: calc(479 / 574 * 100% + var(--by, 10px)); }
+.ex-fig:first-child .ex-bub { left: 0; translate: 0 0; --tail: 40px; }
+.ex-fig:last-child .ex-bub { left: auto; right: 0; translate: 0 0; --tail: calc(100% - 40px); }
+@media (max-width: 767px) {
+  .ex-stage { padding: 40px 16px calc(72px + var(--ext)); }   /* 12-14 上下各加高 24px（原 16／48） */
+  .ex-stage-bg::before { width: 500%; }
+  .ex-row { gap: 0 4px; padding-top: 72px; }
+  .ex-bub { font-size: 13px; line-height: 18px; padding: 7px 11px; }
+  .ex-fig:nth-child(-n+2) .ex-bub { left: 0; translate: 0 0; --tail: 24px; }
+  .ex-fig:nth-last-child(-n+2) .ex-bub { left: auto; right: 0; translate: 0 0; --tail: calc(100% - 24px); }
+}
+@media (prefers-reduced-motion: reduce) { .ex-stage.is-act .ex-fig { animation: none; } .ex-bub { transition: none; } }
+/* 12-14 版本切換（比較用，非頁面設計）：沿用配色切換的樣式，放右下角原本的位置，配色切換往上移到它上方（按鈕高 39px＋間距 8px） */
+[data-ver="story"] .v-func, [data-ver="func"] .v-story { display: none !important; }
+.alt-theme:not(.ex-ver) { bottom: 67px; }
+@media (max-width: 767px) { .alt-theme:not(.ex-ver) { bottom: 119px; } }
+@media (prefers-reduced-motion: reduce) { .ex-line { opacity: 1; transform: none; transition: none; } }
+/* 方案一：轉折句＋三句解法（每句對應前面的一格痛點，痛點劃掉） */
+.ex-turn { margin: -24px 0 24px; max-width: 760px; font-size: 24px; line-height: 36px; font-weight: 700; letter-spacing: var(--tracking-wider); color: var(--alt-ink); }
+.ex-solve { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ex-solve li { display: flex; flex-direction: column; gap: 10px; padding: 24px; border: 1px solid var(--alt-line); border-radius: var(--r-20); background: var(--alt-card); }
+.ex-solve .ex-q { align-self: flex-start; font-size: 13px; line-height: 20px; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); text-decoration: line-through; text-decoration-color: var(--cta-orange); }
+.ex-solve b { font-size: 16px; line-height: 26px; font-weight: 700; letter-spacing: var(--tracking-wider); color: var(--alt-ink); }
+/* 銜接句一：滿版色塊上的大字對話泡泡（看起來是同事說的話） */
+.ex-bridge { padding: 216px 40px 96px; background: none; }   /* 12-14 上方留白＝下方（自身 96＋Plan 02 上內距 120），大字上下等距 */   /* 12-14 改白底（頁面底色），和上方灰底的 Plan 01 分開；原為 var(--mp-band) */
+.ex-bridge-chat { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ex-bridge-say { margin: 0; max-width: 900px; padding: 24px 40px; border-radius: 8px 40px 40px 40px; background: var(--alt-card); box-shadow: 0 24px 48px -28px rgba(20, 42, 99, .35); text-align: center; font-size: clamp(24px, 3vw, 36px); line-height: 1.4; font-weight: 700; letter-spacing: var(--tracking-wider); color: var(--alt-ink); text-wrap: balance; }
+.ex-intro-po { font-size: 18px; }
+/* 銜接句二＋品牌方情境 */
+/* 12-14 參考 sunbousai.jp 首屏「GOOD PARTNER」：拿掉對話泡泡，改成超大、極粗、緊排的黑字，兩行、靠左；第二行 16 個字，字級依內容寬度計算，剛好一行放得下 */
+.ex-bridge-chat { align-items: flex-start; }
+.ex-bridge-say { max-width: none; padding: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; text-wrap: wrap;
+  font-size: min(74px, calc((100vw - 80px) / 16.4)); line-height: 1.08; font-weight: 900; letter-spacing: -.02em; color: var(--alt-ink); }
+/* 12-14 逐字浮現（參考 sunbousai.jp）：每行是遮罩，字從下方依序滑上來；JS 拆字並加 --i，區塊進入畫面時加 .is-in */
+.ex-bridge-say.is-long { font-size: min(64px, calc((100vw - 80px) / 18.4)); }   /* 12-14 第二個銜接段：第一行 18 字 */
+.ex-bridge.is-turn { padding-top: 96px; }
+.ex-say-line { display: block; overflow: hidden; padding-bottom: .06em; }
+.ex-ch { display: inline-block; }
+.ex-bridge.is-ready .ex-ch { transform: translateY(110%); opacity: 0; }
+.ex-bridge.is-ready.is-in .ex-ch { transform: none; opacity: 1; transition: transform .8s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 45ms), opacity .4s calc(var(--i) * 45ms); }
+@media (prefers-reduced-motion: reduce) { .ex-bridge.is-ready .ex-ch { transform: none; opacity: 1; transition: none; } }
+.ex-bridge-lines { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 56px; text-align: left; }   /* 12-14 改用 Plan 02 標題樣式（.mp-h2-mark），靠左 */
+.ex-bridge-line { margin: 0; font-size: clamp(24px, 3vw, 36px); line-height: 1.4; font-weight: 700; letter-spacing: var(--tracking-wider); color: var(--alt-ink); text-wrap: balance; }
+.ex-bridge-line + .ex-bridge-line { color: var(--mp-accent); }
+.ex-answer { align-self: stretch; justify-content: center; background: var(--mp-tint-strong); border-color: transparent; box-shadow: none; }
+.ex-answer h3 { margin: 0; font-size: 22px; line-height: 32px; font-weight: 700; letter-spacing: var(--tracking-wider); color: var(--alt-ink); }
+.ex-answer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.ex-answer-list li { display: flex; gap: 10px; font-size: 16px; line-height: 26px; letter-spacing: var(--tracking-wider); color: var(--alt-ink); }
+.ex-answer-list svg { width: 18px; height: 18px; flex: none; margin-top: 4px; fill: none; stroke: var(--mp-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 767px) {
+  .ex-stories { grid-template-columns: 1fr; gap: 16px; }
+  .ex-story { padding: 24px 20px; gap: 16px; }
+  .ex-open { font-size: 15px; line-height: 26px; }
+  .ex-say { font-size: 14px; line-height: 22px; padding: 8px 14px; }
+  .ex-think { font-size: 13px; line-height: 20px; }
+  .ex-turn { margin: -28px 0 20px; font-size: 20px; line-height: 30px; }
+  .ex-solve { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
+  .ex-solve li { padding: 18px 20px; }
+  .ex-bridge { padding: 128px 20px 56px; }   /* 上方＝56＋Plan 02 手機上內距 72 */
+  .ex-bridge.is-turn { padding-top: 56px; }
+  .ex-bridge-say.is-long { font-size: 30px; }   /* 手機不依寬度縮小，改成固定字級、允許折行 */
+  .ex-bridge-say { padding: 0; border-radius: 0; font-size: 34px; line-height: 1.12; }
+  .ex-bridge-lines { margin-bottom: 32px; }
+  .ex-bridge-line { font-size: 22px; }
+  .ex-answer h3 { font-size: 19px; line-height: 28px; }
+  .ex-answer-list li { font-size: 15px; line-height: 24px; }
+}
 </style>
 </head>
 <body>
@@ -1302,14 +1619,15 @@ main.is-swapping { animation: mp-swap .35s ease; }
 <section class="mp-hero" aria-labelledby="mp-title">
   <div class="mp-wrap">
     <div>
-      <h1 class="mp-h1" id="mp-title">一個平台，<br>搞定三種票券用法</h1>
-      <p class="mp-lead">採購票券回饋會員、讓會員用點數兌換票券，抑或是把自家產品變成票券行銷出去，兌換 SENSE 都能幫您完成。</p>
+      <h1 class="mp-h1" id="mp-title"><span class="v-story">只想讓客戶拿到一張票券</span><span class="v-func">一個平台，<br>搞定三種票券用法</span></h1>
+      <p class="mp-lead v-story">一張小小的電子票券，背後卡住行銷、財務、資訊和採購。</p>
+      <p class="v-func mp-lead">採購票券回饋會員、讓會員用點數兌換票券，抑或是把自家產品變成票券行銷出去，兌換 SENSE 都能幫您完成。</p>
     </div>
     <div class="mp-kv" aria-hidden="true"><canvas></canvas><svg class="mp-ic" data-anim="exchange" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ic-lift"><g transform="rotate(-10 40 30)"><path d="M16 18H64V25a4 4 0 0 0 0 8V40H16V33a4 4 0 0 0 0-8Z"/><path stroke-width="2.2" stroke-dasharray="0 3.6" d="M52 21V37"/><g fill="currentColor" stroke="none"><circle class="ic-tdot lt gc" style="--i:0;--c:#0073F5" cx="22" cy="25" r="1.1"/><circle class="ic-tdot lt gc" style="--i:1;--c:#73D1A4" cx="26" cy="25" r="1.1"/><circle class="ic-tdot lt gc" style="--i:2;--c:#DFBA48" cx="30" cy="25" r="1.1"/><circle class="ic-tdot lt gc" style="--i:3;--c:#FF5B26" cx="34" cy="25" r="1.1"/><circle class="ic-tdot lt gc" style="--i:0;--c:#0073F5" cx="22" cy="29" r="1.1"/><circle class="ic-tdot lt gc" style="--i:1;--c:#73D1A4" cx="26" cy="29" r="1.1"/><circle class="ic-tdot lt gc" style="--i:2;--c:#DFBA48" cx="30" cy="29" r="1.1"/><circle class="ic-tdot lt gc" style="--i:3;--c:#FF5B26" cx="34" cy="29" r="1.1"/></g></g></g></svg></div>
   </div>
 </section>
 
-<section class="mp-sec" id="plans" aria-labelledby="plans-title">
+<section class="v-func mp-sec" id="plans" aria-labelledby="plans-title">
   <div class="mp-wrap">
     <div class="mp-head">
       <p class="mp-eyebrow mp-eyebrow-star"><span class="mp-ball" aria-hidden="true"></span>What we can offer</p>
@@ -1319,33 +1637,53 @@ main.is-swapping { animation: mp-swap .35s ease; }
   </div>
 </section>
 
+<section class="v-story mp-sec ex-pain ex-stage" id="pain" aria-labelledby="pain-title">
+  <div class="ex-stage-bg" aria-hidden="true"></div>
+  <div class="mp-wrap ex-stage-main">
+    <h2 class="sr-only" id="pain-title">一張票券，卡在哪裡</h2>
+    <div class="ex-row" aria-hidden="true"></div>
+    <ol class="sr-only" id="ex-talk-sr"></ol>
+  </div>
+</section>
+
 <section class="mp-sec ex-plan-sec" id="plan-1" aria-labelledby="plan-1-title">
   <div class="mp-wrap">
     <div class="mp-head">
       <p class="mp-eyebrow mp-eyebrow-star"><span class="mp-ball" aria-hidden="true"></span>Plan 01</p>
       <h2 class="mp-h2 mp-h2-mark" id="plan-1-title">選好票券，發給你的客戶</h2>
     </div>
-    <ul class="ex-fit" aria-label="適合"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>想用票券當活動贈品或會員回饋</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>沒有自己的兌換平台</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>只想為實際送出的票券付費</li></ul>
-    <p class="ex-intro">從合作票券商與生態圈商家中挑選票券，發送給自家會員。</p>
+    <ul class="v-func ex-fit" aria-label="適合"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>想用票券當活動贈品或會員回饋</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>沒有自己的兌換平台</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>只想為實際送出的票券付費</li></ul>
+    <p class="v-func ex-intro">從合作票券商與生態圈商家中挑選票券，發送給自家會員。</p>
     <div class="ex-flow-band">
       <div class="ex-flow-stage">
-        <h3 class="ex-sub ex-flow-sub">票券和費用怎麼走</h3>
-        <div class="ex-flow-geo" aria-hidden="true"><svg class="ex-geo-defs" focusable="false"><defs><linearGradient id="exg-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--mod-product)"/><stop offset="1" style="stop-color: var(--mod-product-tint)"/></linearGradient><linearGradient id="exg-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--ex-geo-mint)"/><stop offset="1" style="stop-color: var(--ex-geo-mint-pale)"/></linearGradient><linearGradient id="exg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--ex-geo-pink)"/><stop offset="1" style="stop-color: var(--ex-geo-pink-pale)"/></linearGradient><linearGradient id="exg-tail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff"/></linearGradient></defs></svg><span class="g1"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span><span class="g2"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span><span class="g3"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span></div>
-        <div class="ex-flow-card">
-          <div class="ex-flow">
-            <div class="ex-node"><b>企業客戶</b><span>發券給既有會員，也能當作贈品使用</span></div>
-            <div class="ex-link" aria-hidden="true"><div class="ex-lbl-top"><span class="to">挑券、申請序號</span></div><svg class="ex-arc" viewBox="0 0 240 80" focusable="false"><path d="M8 24 L232 24"/><path d="M232 56 L8 56"/><mask id="exk-1" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="80"><g><animateMotion rotate="auto" dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="0s" repeatCount="indefinite" path="M8 24 L232 24"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="0s" repeatCount="indefinite"/><rect x="-70" y="-8" width="70" height="16" fill="url(#exg-tail)"/></g></mask><path class="ex-arc-hi d-rq" d="M8 24 L232 24" mask="url(#exk-1)"/><mask id="exk-2" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="80"><g><animateMotion rotate="auto" dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="-1.1s" repeatCount="indefinite" path="M232 56 L8 56"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="-1.1s" repeatCount="indefinite"/><rect x="-70" y="-8" width="70" height="16" fill="url(#exg-tail)"/></g></mask><path class="ex-arc-hi d-tk" d="M8 56 L232 56" mask="url(#exk-2)"/><mask id="exk-3" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="80"><g><animateMotion rotate="auto" dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="-2.2s" repeatCount="indefinite" path="M232 56 L8 56"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="-2.2s" repeatCount="indefinite"/><rect x="-70" y="-8" width="70" height="16" fill="url(#exg-tail)"/></g></mask><path class="ex-arc-hi d-mo" d="M8 56 L232 56" mask="url(#exk-3)"/><circle class="d-rq" r="4.4"><animateMotion dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="0s" repeatCount="indefinite" path="M8 24 L232 24"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="0s" repeatCount="indefinite"/></circle><circle class="d-tk" r="4.4"><animateMotion dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="-1.1s" repeatCount="indefinite" path="M232 56 L8 56"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="-1.1s" repeatCount="indefinite"/></circle><circle class="d-mo" r="4.4"><animateMotion dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="-2.2s" repeatCount="indefinite" path="M232 56 L8 56"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="-2.2s" repeatCount="indefinite"/></circle></svg><div class="ex-lbl-bot"><span class="back tk">交付序號</span><span class="back mo">每月依取券數請款</span></div></div>
-            <div class="ex-node is-hub"><b class="ex-node-logo"><svg viewBox="171.8 53.7 426.1 77.5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SENSE"><path d="M203.06 131.15C212.22 131.15 233.52 128.93 233.52 108.32C233.52 96.75 226.23 90.31 209.15 86.79L199.21 84.8C190.94 83.09 189.21 78.74 189.21 75.39C189.21 70.56 192.68 65.4 202.4 65.4C207.44 65.4 211.4 66.73 213.83 69.24C215.45 70.92 216.34 73.04 216.47 75.57H231.41C230.94 61.5 220.8 53.77 202.74 53.77C184.68 53.77 173.94 61.85 173.94 75.39C173.94 86.67 180.84 93.23 195.64 96.03L206.49 98.24C212.2 99.4 218.04 101.52 218.04 108.43C218.04 115.34 212.49 119.52 203.19 119.52C193.89 119.52 187.78 114.91 186.98 106.81H171.87C172.35 122.29 183.67 131.15 203.08 131.15H203.06Z"/><path d="M314.87 97.34V86.48H281.94V67.06H318.18V54.77H267.43V130.05H319.29V117.75H281.94V97.34H314.87Z"/><path d="M400.15 130.05H416.43V54.77H401.93V105.6H399.98L368.82 54.77H353.2V130.05H367.71V80.21H369.65L400.15 130.05Z"/><path d="M481.58 131.15C490.74 131.15 512.04 128.93 512.04 108.32C512.04 96.75 504.75 90.31 487.67 86.79L477.73 84.8C469.46 83.09 467.73 78.74 467.73 75.39C467.73 70.56 471.2 65.4 480.92 65.4C485.96 65.4 489.92 66.73 492.35 69.24C493.98 70.92 494.86 73.04 494.99 75.57H509.93C509.46 61.5 499.32 53.77 481.26 53.77C463.2 53.77 452.46 61.85 452.46 75.39C452.46 86.67 459.36 93.23 474.16 96.03L485 98.24C490.71 99.4 496.55 101.52 496.55 108.43C496.55 115.34 491 119.52 481.7 119.52C472.4 119.52 466.29 114.91 465.49 106.81H450.38C450.86 122.29 462.18 131.15 481.59 131.15H481.58Z"/><path d="M593.38 97.34V86.48H560.46V67.06H596.7V54.77H545.95V130.05H597.81V117.75H560.46V97.34H593.38Z"/></svg></b><span>一次對接多家票券商</span></div>
-            <div class="ex-link" aria-hidden="true"><div class="ex-lbl-top"><span class="to">即時取碼</span></div><svg class="ex-arc" viewBox="0 0 240 80" focusable="false"><path d="M8 24 L232 24"/><path d="M232 56 L8 56"/><mask id="exk-4" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="80"><g><animateMotion rotate="auto" dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="-.5s" repeatCount="indefinite" path="M8 24 L232 24"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="-.5s" repeatCount="indefinite"/><rect x="-70" y="-8" width="70" height="16" fill="url(#exg-tail)"/></g></mask><path class="ex-arc-hi d-rq" d="M8 24 L232 24" mask="url(#exk-4)"/><mask id="exk-5" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="80"><g><animateMotion rotate="auto" dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="-2.5s" repeatCount="indefinite" path="M232 56 L8 56"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="-2.5s" repeatCount="indefinite"/><rect x="-70" y="-8" width="70" height="16" fill="url(#exg-tail)"/></g></mask><path class="ex-arc-hi d-mo" d="M8 56 L232 56" mask="url(#exk-5)"/><mask id="exk-6" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="80"><g><animateMotion rotate="auto" dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="-1.4s" repeatCount="indefinite" path="M232 56 L8 56"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="-1.4s" repeatCount="indefinite"/><rect x="-70" y="-8" width="70" height="16" fill="url(#exg-tail)"/></g></mask><path class="ex-arc-hi d-tk" d="M8 56 L232 56" mask="url(#exk-6)"/><circle class="d-rq" r="4.4"><animateMotion dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="-.5s" repeatCount="indefinite" path="M8 24 L232 24"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="-.5s" repeatCount="indefinite"/></circle><circle class="d-mo" r="4.4"><animateMotion dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="-2.5s" repeatCount="indefinite" path="M232 56 L8 56"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="-2.5s" repeatCount="indefinite"/></circle><circle class="d-tk" r="4.4"><animateMotion dur="3.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.16 1 0.3 1" begin="-1.4s" repeatCount="indefinite" path="M232 56 L8 56"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.06;.7;1" dur="3.2s" begin="-1.4s" repeatCount="indefinite"/></circle></svg><div class="ex-lbl-bot"><span class="back tk">回傳序號</span><span class="back mo">依核銷券數結算</span></div></div>
-            <div class="ex-node"><b>合作票券商</b><span>履約保障由發行人依法提供</span></div>
+        <p class="v-story ex-turn">其實你只需要做一件事：把序號發出去</p>
+        <ul class="v-story ex-solve"><li><img class="ex-solve-pic" src="exchange-assets/story/scene-booth.webp" alt="" width="900" height="748" loading="lazy"><span class="ex-q">要先買斷三千張？</span><b>客戶兌換時才取券，取券成功才計費，不用先買斷</b></li><li><img class="ex-solve-pic" src="exchange-assets/story/scene-devices.webp" alt="" width="900" height="749" loading="lazy"><span class="ex-q">這家只有咖啡</span><b>咖啡、超商、餐飲，一次接上多家票券商，會員有得選</b></li><li><img class="ex-solve-pic" src="exchange-assets/story/scene-system.webp" alt="" width="900" height="837" loading="lazy"><span class="ex-q">系統都沒有，最快下一季</span><b>序號由 SENSE 產生，不用改系統</b></li></ul>
+        <div class="ex-flow-geo" aria-hidden="true"><svg class="ex-geo-defs" focusable="false"><defs><linearGradient id="exg-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--mod-product)"/><stop offset="1" style="stop-color: var(--mod-product-tint)"/></linearGradient><linearGradient id="exg-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--ex-geo-mint)"/><stop offset="1" style="stop-color: var(--ex-geo-mint-pale)"/></linearGradient><linearGradient id="exg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--ex-geo-pink)"/><stop offset="1" style="stop-color: var(--ex-geo-pink-pale)"/></linearGradient><linearGradient id="exg-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--ex-geo-amber)"/><stop offset="1" style="stop-color: var(--ex-geo-amber-pale)"/></linearGradient><linearGradient id="exg-tail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff"/></linearGradient></defs></svg><span class="g1"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span><span class="g2"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span><span class="g3"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span></div>
+        <div class="ex-pay">
+          <h3 class="ex-sub ex-flow-sub">兌換後才結算費用</h3>
+          <div class="ex-flow-card">
+            <div class="ex-pay-stats">
+              <div class="ex-pay-stat"><span>你發出的序號</span><b data-to="1000">1,000<small>組</small></b></div>
+              <svg class="ex-pay-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <div class="ex-pay-stat is-use"><span>客人實際兌換</span><b data-to="320">320<small>張</small></b></div>
+              <svg class="ex-pay-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <div class="ex-pay-stat is-pay"><span>你只付</span><b data-to="320">320<small>張</small></b></div>
+            </div>
+            <div class="ex-pay-bar" aria-hidden="true"><i class="on"><span>只收取實際兌換的票券費用</span></i><i class="off"><span>未兌換的不會收取費用</span></i></div>
+            <p class="ex-pay-legend" aria-hidden="true"><span class="on">只收取實際兌換的票券費用</span><span class="off">未兌換的不會收取費用</span></p>
           </div>
         </div>
-        <p class="mp-note ex-flow-note">※ 示意流程，實際計費與履約條件依合約約定。</p>
       </div>
-      <p class="sr-only">流程：企業客戶向 SENSE 挑券、申請序號，SENSE 向合作票券商即時取碼並交付序號；SENSE 每月依取券數向企業請款，再與票券商結算。</p>
     </div>
+    <div class="v-story ex-flow-geo ex-steps-geo" aria-hidden="true"><span class="g4"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/></svg></span><span class="g5"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span><span class="g6"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/></svg></span></div>
     <h3 class="ex-sub ex-steps-sub">選券到月結，六個步驟</h3>
     <ol class="ex-steps is-ring" style="--n:6"><li><b>01</b><h3>選券</h3><p>瀏覽票券商品，挑選適合的品項</p></li><li><b>02</b><h3>申請序號</h3><p>填寫需要的序號數量，送出審核</p></li><li><b>03</b><h3>取得序號</h3><p>審核通過後產生專屬序號</p></li><li><b>04</b><h3>發給客戶</h3><p>放進自家系統或活動中發送</p></li><li><b>05</b><h3>客戶兌換</h3><p>客戶到兌換頁輸入序號，換成票券</p></li><li><b>06</b><h3>月底結算</h3><p>依當月取券數請款並開立發票</p></li></ol>
+  </div>
+</section>
+
+<section class="v-story mp-sec ex-bridge" aria-label="銜接到專屬兌換平台">
+  <div class="mp-wrap">
+    <div class="ex-bridge-chat"><p class="ex-bridge-say"><span class="ex-say-line">等等，</span><span class="ex-say-line">你們連讓會員「換」的地方都沒有？</span></p></div>
   </div>
 </section>
 
@@ -1353,11 +1691,12 @@ main.is-swapping { animation: mp-swap .35s ease; }
   <div class="mp-wrap">
     <div class="mp-head">
       <p class="mp-eyebrow mp-eyebrow-star"><span class="mp-ball" aria-hidden="true"></span>Plan 02</p>
-      <h2 class="mp-h2 mp-h2-mark" id="plan-2-title">為你的會員，打造專屬兌換平台</h2>
+      <h2 class="mp-h2 mp-h2-mark" id="plan-2-title"><span class="v-story">想讓會員每個月都回來逛？<br>給他一個自己的兌換平台</span><span class="v-func">為你的會員，打造專屬兌換平台</span></h2>
     </div>
-    <ul class="ex-fit" aria-label="適合"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>會員有點數，缺兌換出口</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>想沿用既有會員系統</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>不想自己談票券合作</li></ul>
-    <p class="ex-intro">會員用原帳號登入，就能用點數兌換多家票券商與生態圈商家的商品；點數不足，也能加價購。</p>
-    <div class="st" data-step="1">
+    <ul class="v-func ex-fit" aria-label="適合"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>會員有點數，缺兌換出口</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>想沿用既有會員系統</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>不想自己談票券合作</li></ul>
+    <p class="v-func ex-intro">會員用原帳號登入，就能用點數兌換多家票券商與生態圈商家的商品；點數不足，也能加價購。</p>
+    <p class="v-story ex-intro ex-intro-po">掛你的品牌，會員用點數或金就能換，營運交給兌換 SENSE</p>
+    <div class="st" data-step="4">
       <div class="st-text">
         <div class="st-bars" role="group" aria-label="選擇步驟"><button type="button" class="st-bar" data-i="0" aria-label="第 1 步：提出申請"><span class="st-track"><span class="st-fill"></span></span><span class="st-lbl"><b>01</b>提出申請</span></button><button type="button" class="st-bar" data-i="1" aria-label="第 2 步：洽談串接"><span class="st-track"><span class="st-fill"></span></span><span class="st-lbl"><b>02</b>洽談串接</span></button><button type="button" class="st-bar" data-i="2" aria-label="第 3 步：開發上線"><span class="st-track"><span class="st-fill"></span></span><span class="st-lbl"><b>03</b>開發上線</span></button><button type="button" class="st-bar" data-i="3" aria-label="第 4 步：會員兌換"><span class="st-track"><span class="st-fill"></span></span><span class="st-lbl"><b>04</b>會員兌換</span></button></div>
         <div class="st-prog" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
@@ -1389,35 +1728,90 @@ main.is-swapping { animation: mp-swap .35s ease; }
   </div>
 </section>
 
+<section class="v-story mp-sec ex-bridge is-turn" aria-label="銜接到品牌方">
+  <div class="mp-wrap">
+    <div class="ex-bridge-chat"><p class="ex-bridge-say is-long"><span class="ex-say-line">換個角度：如果你是賣東西的那一方呢？</span></p></div>
+  </div>
+</section>
+
+<section class="v-story mp-sec ex-brand" id="brand" aria-labelledby="brand-title">
+  <div class="mp-wrap">
+    <div class="ex-bridge-lines"><p class="mp-eyebrow mp-eyebrow-star"><span class="mp-ball" aria-hidden="true"></span>Plan 03</p><h2 class="mp-h2 mp-h2-mark" id="brand-title">主角換成品牌方</h2></div>
+    <div class="st st-brand">
+      <div class="st-text">
+        <div class="st-copy">
+          <p class="sr-only">品牌方的處境：我有一個好商品，也有一間生意不錯的店，我想讓更多人買到。展店顧問說再開一間要先準備一筆錢，回本看運氣；電商平台業務說抽成加廣告費，檔期還要配合折扣；會計說自己發禮券要做履約保證，還要有核銷系統。所以品牌方的客人，還是只有路過店門口的那些人。</p>
+          <article class="st-panel is-on" data-i="3"><p class="ex-who">換個做法</p><h3>其實有一群人手上有點數，正在找東西換</h3><ul class="ex-answer-list"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>把商品或服務變成票券，申請交給兌換 SENSE，發行與履約保障由票券商負責</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>票券出現在企業的選購清單和兌換平台，直接接觸企業的會員</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>會員到店核銷後才結算</li></ul></article>
+        </div>
+      </div>
+      <div class="st-scene">
+        <div class="st-art" aria-hidden="true">
+          <div class="st-cloud"></div>
+          <div class="ex-bchat"><div class="ex-bchat-msgs">
+            <p class="ex-bmsg think" data-s="0">我有一個好商品，也有一間生意不錯的店。我想讓更多人買到。</p>
+            <p class="ex-bmsg them" data-s="0"><b>展店顧問</b>再開一間？店租、裝潢、人事，先準備一筆錢，回本看運氣。</p>
+            <p class="ex-bmsg think" data-s="0">開一間就要賭一次</p>
+            <p class="ex-bmsg them" data-s="1"><b>電商平台業務</b>上架沒問題，抽成加廣告費，檔期還要配合折扣。</p>
+            <p class="ex-bmsg think" data-s="1">賣一單，賺不到什麼</p>
+            <p class="ex-bmsg them" data-s="2"><b>會計</b>自己發禮券？要做履約保證，還要有核銷系統。</p>
+            <p class="ex-bmsg think" data-s="2">我只是想賣商品</p>
+            <p class="ex-bmsg them is-end" data-s="3"><b>品牌方自己</b>所以我的客人，還是只有路過店門口的那些人。</p>
+          </div></div>
+          <div class="ex-bchip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>商品變成票券，上架兌換 SENSE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="mp-sec mp-how ex-plan-sec" id="plan-3" aria-labelledby="plan-3-title">
   <div class="mp-wrap">
-    <div class="mp-head">
+    <div class="mp-head v-func">
       <p class="mp-eyebrow mp-eyebrow-star"><span class="mp-ball" aria-hidden="true"></span>Plan 03</p>
       <h2 class="mp-h2 mp-h2-mark" id="plan-3-title">把商品變成票券，走進更多兌換平台</h2>
     </div>
-    <ul class="ex-fit" aria-label="適合"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>沒有會員和點數制度</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>不想自己發行票券</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>想觸及更多企業的會員</li></ul>
-    <p class="ex-intro">把商品或服務票券化，由 SENSE 上架到合作票券平台販售，觸及更多企業的會員與客戶。</p>
+    <ul class="v-func ex-fit" aria-label="適合"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>沒有會員和點數制度</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>不想自己發行票券</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>想觸及更多企業的會員</li></ul>
+    <p class="v-func ex-intro">把商品或服務票券化，由 SENSE 上架到合作票券平台販售，觸及更多企業的會員與客戶。</p>
     <div class="ex-flow-band ex-reach-band">
       <div class="ex-flow-stage">
         <div class="ex-flow-geo" aria-hidden="true"><span class="g1"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span><span class="g2"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span><span class="g3"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span></div>
-        <h3 class="ex-sub ex-flow-sub">自家產品變票券，觸及更多潛在買家</h3>
-        <div class="ex-flow-card ex-reach-card">
-          <div class="ex-flow ex-reach">
-            <div class="ex-node"><b>你的商品票券</b><span>商品或服務票券化</span></div>
-            <div class="ex-reach-link" aria-hidden="true"><svg class="ex-reach-line" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 L100 5" vector-effect="non-scaling-stroke"/></svg></div>
-            <div class="ex-node is-hub"><b class="ex-node-logo"><svg viewBox="171.8 53.7 426.1 77.5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SENSE"><path d="M203.06 131.15C212.22 131.15 233.52 128.93 233.52 108.32C233.52 96.75 226.23 90.31 209.15 86.79L199.21 84.8C190.94 83.09 189.21 78.74 189.21 75.39C189.21 70.56 192.68 65.4 202.4 65.4C207.44 65.4 211.4 66.73 213.83 69.24C215.45 70.92 216.34 73.04 216.47 75.57H231.41C230.94 61.5 220.8 53.77 202.74 53.77C184.68 53.77 173.94 61.85 173.94 75.39C173.94 86.67 180.84 93.23 195.64 96.03L206.49 98.24C212.2 99.4 218.04 101.52 218.04 108.43C218.04 115.34 212.49 119.52 203.19 119.52C193.89 119.52 187.78 114.91 186.98 106.81H171.87C172.35 122.29 183.67 131.15 203.08 131.15H203.06Z"/><path d="M314.87 97.34V86.48H281.94V67.06H318.18V54.77H267.43V130.05H319.29V117.75H281.94V97.34H314.87Z"/><path d="M400.15 130.05H416.43V54.77H401.93V105.6H399.98L368.82 54.77H353.2V130.05H367.71V80.21H369.65L400.15 130.05Z"/><path d="M481.58 131.15C490.74 131.15 512.04 128.93 512.04 108.32C512.04 96.75 504.75 90.31 487.67 86.79L477.73 84.8C469.46 83.09 467.73 78.74 467.73 75.39C467.73 70.56 471.2 65.4 480.92 65.4C485.96 65.4 489.92 66.73 492.35 69.24C493.98 70.92 494.86 73.04 494.99 75.57H509.93C509.46 61.5 499.32 53.77 481.26 53.77C463.2 53.77 452.46 61.85 452.46 75.39C452.46 86.67 459.36 93.23 474.16 96.03L485 98.24C490.71 99.4 496.55 101.52 496.55 108.43C496.55 115.34 491 119.52 481.7 119.52C472.4 119.52 466.29 114.91 465.49 106.81H450.38C450.86 122.29 462.18 131.15 481.59 131.15H481.58Z"/><path d="M593.38 97.34V86.48H560.46V67.06H596.7V54.77H545.95V130.05H597.81V117.75H560.46V97.34H593.38Z"/></svg></b><span>協助建檔與定價，一次上架</span></div>
-            <div class="ex-reach-link is-fan" aria-hidden="true"><svg class="ex-reach-fan" viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M0 150 C55 150 45 50 100 50" vector-effect="non-scaling-stroke"/><path d="M0 150 L100 150" vector-effect="non-scaling-stroke"/><path d="M0 150 C55 150 45 250 100 250" vector-effect="non-scaling-stroke"/></svg></div>
-            <ul class="ex-reach-to" aria-label="票券會出現在">
-              <li class="ex-node"><b>企業的票券選購清單</b><span>企業挑券發給會員與客戶</span></li>
-              <li class="ex-node"><b>企業的專屬兌換平台</b><span>會員用點數兌換</span></li>
-              <li class="ex-node"><b>合作票券平台</b><span>由 SENSE 上架販售</span></li>
-            </ul>
+        <div class="ex-trial ex-reach2 is-wave">
+          <h3 class="ex-sub">商品票券化，走進更多平台</h3>
+          <div class="ex-flow-card ex-reach-card">
+            <div class="ex-ring-card">
+              <div class="ex-rings" aria-hidden="true">
+                <i class="ex-ripple"></i>
+                <div class="ex-ring r1" style="--k:3"><b>合作票券平台的買家</b></div>
+                <div class="ex-ring r2" style="--k:2"><b>點數兌換平台的會員</b></div>
+                <div class="ex-ring r3" style="--k:1"><b>企業的客戶</b></div>
+                <div class="ex-ring r0" style="--k:0"><b>你的商品</b><span>原有的通路</span></div>
+              </div>
+              <div>
+                <p class="ex-ring-lead">你的商品票券化後，讓更多人看得到、也買得到你的商品：</p>
+                <ul class="ex-ring-list">
+                  <li style="--k:1"><i>1</i><b>企業的票券選購清單</b><span>企業把你的商品當贈品，送給他們的客戶</span></li>
+                  <li style="--k:2"><i>2</i><b>企業的專屬兌換平台</b><span>別家公司的會員，用點數換你的商品</span></li>
+                  <li style="--k:3"><i>3</i><b>合作票券平台</b><span>在你沒開店的地方，也有人買得到</span></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+    <div class="v-story ex-flow-geo ex-steps-geo" aria-hidden="true"><span class="g4"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/></svg></span><span class="g5"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span><span class="g6"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/></svg></span></div>
     <h3 class="ex-sub ex-steps-sub">交給 SENSE，四步上架販售</h3>
     <ol class="ex-steps is-ring is-wide" style="--n:4"><li><b>01</b><h3>申請票券化</h3><p>提供商品內容、面額與適用範圍</p></li><li><b>02</b><h3>建檔上架</h3><p>SENSE 協助建檔與定價，上架到合作票券平台</p></li><li><b>03</b><h3>販售兌換</h3><p>你的票券會出現在企業的票券選購清單與專屬兌換平台</p></li><li><b>04</b><h3>核銷結算</h3><p>會員使用後核銷，依合作條件結算</p></li></ol>
+  </div>
+</section>
+
+<section class="v-story mp-sec" id="which" aria-labelledby="which-title">
+  <div class="mp-wrap">
+    <div class="mp-head">
+      <p class="mp-eyebrow mp-eyebrow-star"><span class="mp-ball" aria-hidden="true"></span>Which one are you</p>
+      <h2 class="mp-h2 mp-h2-mark" id="which-title">你是哪一種？</h2>
+    </div>
+    <nav class="who-deal is-num ex-deal" aria-label="三種用法"><a class="who-dcard mp-card" href="#book" data-plan="票券序號採購"><span class="who-num" aria-hidden="true">1.</span><h3>我想送票券給客戶</h3><p>選券、拿序號、發出去，兌換了才計費</p></a><a class="who-dcard mp-card" href="#book" data-plan="專屬兌換平台"><span class="who-num" aria-hidden="true">2.</span><h3>我想讓會員有地方換</h3><p>開一個掛自己品牌的兌換平台</p></a><a class="who-dcard mp-card" href="#book" data-plan="商品票券化"><span class="who-num" aria-hidden="true">3.</span><h3>我有商品想被換</h3><p>把商品變成票券，進到企業的兌換平台</p></a></nav>
   </div>
 </section>
 
@@ -1519,6 +1913,10 @@ main.is-swapping { animation: mp-swap .35s ease; }
 </footer>
 
 
+<div class="alt-theme ex-ver" role="group" aria-label="版本切換（比較用）">
+  <button type="button" data-ver="story">故事版本</button>
+  <button type="button" data-ver="func">功能版本</button>
+</div>
 <div class="alt-theme" role="group" aria-label="配色切換（比較用）">
   <button type="button" data-set="light">淺色</button>
   <button type="button" data-set="dark">深色</button>
@@ -1527,7 +1925,7 @@ main.is-swapping { animation: mp-swap .35s ease; }
 <script>
 /* 深淺色切換（與首頁共用同一個設定） */
 (() => {
-  const btns = [...document.querySelectorAll('.alt-theme button')];
+  const btns = [...document.querySelectorAll('.alt-theme:not(.ex-ver) button')];
   const set = t => { document.documentElement.dataset.theme = t; btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === t)); try { localStorage.setItem('sense.altTheme', t); } catch (e) {} };
   let t = 'light'; try { if (localStorage.getItem('sense.altTheme') === 'dark') t = 'dark'; } catch (e) {}
   btns.forEach(b => b.addEventListener('click', () => set(b.dataset.set))); set(t);
@@ -1591,9 +1989,17 @@ main.is-swapping { animation: mp-swap .35s ease; }
     toggle();
   });
   st.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
-  new IntersectionObserver(([e]) => { visible = e.intersectionRatio >= .5; if (visible && !started) { started = true; go(0); } },
+  // 12-11 PO：預設停在 04 會員兌換（視為已播完），點區塊從 01 重播，點進度條跳到該步
+  // 12-14 功能版本照原版：進入畫面才從 01 自動播放
+  const isStory = () => document.documentElement.dataset.ver !== 'func';
+  const reset = () => { ended = false; paused = reduce;
+    if (isStory()) { go(3); bars.forEach(b => b.style.setProperty('--f', 1)); ended = true; }
+    else { started = false; go(0); if (visible) { started = true; go(0); } }
+    sync(); };
+  st.exReset = reset;
+  new IntersectionObserver(([e]) => { visible = e.intersectionRatio >= .5; if (visible && !started) { started = true; if (!isStory()) go(0); } },
     { threshold: [0, .5, 1] }).observe(st);
-  go(0); sync(); requestAnimationFrame(now => { last = now; requestAnimationFrame(loop); });
+  reset(); requestAnimationFrame(now => { last = now; requestAnimationFrame(loop); });
 })();
 </script>
 <script>
@@ -1827,6 +2233,27 @@ main.is-swapping { animation: mp-swap .35s ease; }
 })();
 </script>
 <script>
+/* 12-11 PO 改版試做：情境逐格出現、手機頁籤、按鈕帶入表單方案、方案二預設停在第 4 步 */
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .3 });
+  document.querySelectorAll('.ex-brand .ex-story:not(.ex-answer)').forEach(s => io.observe(s));
+  // 12-14 版本切換：保留目前看到的共用區塊在畫面上的位置
+  const root = document.documentElement, ver = document.querySelector('.ex-ver'), main = document.querySelector('main');
+  const mark = () => ver.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ver === root.dataset.ver));
+  mark();
+  ver.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.ver === root.dataset.ver) return;
+    const a = [...main.children].find(s => !s.matches('.v-story, .v-func') && s.getBoundingClientRect().bottom > innerHeight * .4);   // 以畫面中上方那一區為基準
+    const top = a ? a.getBoundingClientRect().top : 0;
+    root.dataset.ver = b.dataset.ver;
+    mark();
+    const st = document.querySelector('.st'); if (st && st.exReset) st.exReset();
+    if (a) scrollTo({ top: scrollY + a.getBoundingClientRect().top - top, behavior: 'instant' });
+    main.classList.remove('is-swapping'); void main.offsetWidth; main.classList.add('is-swapping'); });
+  const sel = document.getElementById('bk-plan');
+  document.addEventListener('click', e => { const a = e.target.closest('[data-plan]'); if (a && sel) sel.value = a.dataset.plan; });
+})();
+</script>
+<script>
 /* 方案 03 分流線光點（12-11）：一顆光點從「你的商品票券」進入 SENSE，再分成三顆，同時送到右邊三張通路卡片；
    動畫同方案 01（快進慢出、實心模糊圓點、後方點點線變深成拖尾）。底線 SVG 會依版面拉伸、圓點會變形，
    所以光點另外疊一層以實際像素繪製的 SVG（依底線位置換算路徑，尺寸改變時重建）；手機直排時不畫 */
@@ -1940,6 +2367,164 @@ main.is-swapping { animation: mp-swap .35s ease; }
     arc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } });
     place(); requestAnimationFrame(loop);
   });
+})();
+</script>
+<script>
+/* 12-14 故事線場景：六人站成一排，到達時換動作＋泡泡台詞，下方故事卡兩條自動輪播 */
+(() => {
+  const stage = document.getElementById('pain'); if (!stage) return;
+  // 人物：使用者提供的兩套插畫切圖（站姿 *.png、動作 *-act.png）；na/ha、nb/hb＝兩張圖的原始寬高，用來維持六人同比例並對齊腳底
+  // 台詞為草稿，待使用者定稿
+  const FIGS = [
+    { k: 'mkt',  na: 307, ha: 543, nb: 322, hb: 566, say: '活動就是下個月啊！' },
+    { k: 'fin',  na: 237, ha: 564, nb: 246, hb: 562, say: '要先買斷三千張？' },
+    { k: 'it',   na: 262, ha: 574, nb: 283, hb: 479, say: '發序號？系統最快下一季' },
+    { k: 'pur',  na: 315, ha: 566, nb: 304, hb: 557, say: '這家只有咖啡……' },
+    { k: 'cs',   na: 310, ha: 562, nb: 278, hb: 562, say: '會員一直問：點數能換什麼？' },
+    { k: 'boss', na: 324, ha: 574, nb: 294, hb: 575, say: '下週就要看到方案' }
+  ];
+  const row = stage.querySelector('.ex-row');
+  row.innerHTML = FIGS.map((f, i) => `<div class="ex-fig" style="--i:${i};--na:${f.na};--nb:${f.nb};--n:${Math.max(f.na, f.nb)};--h:${Math.max(f.ha, f.hb)}">` +
+    `<span class="ex-bub">${f.say}</span><img class="pose-a" src="exchange-assets/story/${f.k}.png" alt="" draggable="false"><img class="pose-b" src="exchange-assets/story/${f.k}-act.png" alt="" draggable="false"></div>`).join('');
+  // 白色大弧的頂端對齊人物腳底
+  // 白色大弧：頂端對齊人物腳底；區塊往下延伸到大弧碰到畫面兩側為止，兩側底部不會留下米色切角
+  const bgEl = stage.querySelector('.ex-stage-bg'), small = matchMedia('(max-width: 767px)');
+  const floor = () => {
+    stage.style.setProperty('--floor', Math.round(row.getBoundingClientRect().bottom - stage.getBoundingClientRect().top) + 'px');
+    const R = parseFloat(getComputedStyle(bgEl, '::before').width) / 2, half = stage.clientWidth / 2;
+    const drop = R > half ? R - Math.sqrt(R * R - half * half) : R;   // 大弧在畫面兩側比頂端低多少
+    stage.style.setProperty('--ext', Math.max(0, Math.ceil(drop + 12 - (small.matches ? 48 : 72))) + 'px');
+  };
+  new ResizeObserver(floor).observe(stage); floor();
+  // 對話：泡泡一次一句，輪流演出、循環播放；think＝心聲（畫面上同樣用實線泡泡，只在給螢幕閱讀器的文字標「心聲」）。不拘泥角色，台詞為草稿待定稿
+  const TALK = [
+    ['mkt',  '下個月活動，想送客戶咖啡券！'],
+    ['fin',  '要先買斷三千張？預算要重新核。'],
+    ['pur',  '這家只有咖啡，其他要另外談。'],
+    ['mkt',  '……還是送保溫杯好了。', 'think'],
+    ['pur',  '倉庫還有去年的三百個保溫杯。'],
+    ['boss', '點數越積越多，今年要消掉多少？'],
+    ['cs',   '會員一直問：點數能換什麼？'],
+    ['it',   '發序號？系統最快下一季。'],
+    ['cs',   '會員等不到下一季……', 'think'],
+    ['boss', '那就再辦一次點數加倍吧。'],
+    ['it',   '點數加倍？又要改系統……', 'think'],
+    ['fin',  '結果點數又更多了。', 'think']
+  ];
+  const NAME = { mkt: '行銷', fin: '財務', it: '資訊', pur: '採購', cs: '客服主任', boss: '主管' };
+  document.getElementById('ex-talk-sr').innerHTML = TALK.map(([k, t, th]) => `<li>${NAME[k]}${th ? '（心聲）' : ''}：${t}</li>`).join('');
+  const figOf = k => row.children[FIGS.findIndex(f => f.k === k)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, wide = matchMedia('(min-width: 768px)');
+  // 12-16 改成接續出現、接續消失：每隔 1 秒出現下一句，每句停留 2 秒（第三句出現時第一句淡出），畫面上同時約兩句、輪流循環。
+  // 順序沿用兩輪（每輪六人各一句）；人物動作在新一輪第二句出現時才切換，這時上一輪最後一句已經淡出，泡泡不會跟著跳位置。
+  // 手機放不下兩句，一次一句、前一句淡出的同時下一句淡入。
+  const ROUNDS = [[0, 1, 2, 5, 6, 7], [3, 4, 8, 9, 10, 11]];   // 兩輪都是六人各一句
+  const SEQ = ROUNDS.flat(), STEP = 1000, LIFE = 2, STEP_M = 1800;
+  let k = -1, timer = 0, visible = false;
+  const figAt = j => figOf(TALK[SEQ[(j + SEQ.length) % SEQ.length]][0]);
+  const step = () => {
+    k = (k + 1) % SEQ.length;
+    const multi = wide.matches, life = multi ? LIFE : 1;
+    stage.classList.add('is-live');   // 12-16 動作改成逐人切換（說話時換動作），不再整排切換
+    const old = figAt(k - life); if (old) old.classList.remove('is-say');   // 兩句前的那句淡出（手機是上一句）
+    const fig = figAt(k), b = fig.querySelector('.ex-bub'); b.textContent = TALK[SEQ[k]][1];
+    void b.offsetWidth; fig.classList.add('is-say');
+    timer = setTimeout(() => { if (visible) step(); else timer = 0; }, multi ? STEP : STEP_M);
+  };
+  // 到達區塊：人物依序換動作 → 泡泡開始輪流演出；捲離畫面時暫停，捲回來接著演
+  let started = false;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !started) { started = true; stage.classList.add('is-act'); timer = setTimeout(step, reduce ? 0 : 1100); }
+    else if (visible && started && !timer) step();
+  }, { threshold: .6 }).observe(row);   // 人物那一排出現六成以上才開始
+})();
+</script>
+<script>
+/* 12-14 銜接段大字逐字浮現：每個 .ex-bridge 各自拆成單字 span（螢幕閱讀器讀整句），進入畫面約 40% 時播放一次 */
+(function () {
+  document.querySelectorAll('.ex-bridge').forEach(sec => {
+    const say = sec.querySelector('.ex-bridge-say'); if (!say) return;
+    say.setAttribute('aria-label', say.textContent.trim());
+    let i = 0;
+    say.querySelectorAll('.ex-say-line').forEach(line => {
+      const t = line.textContent; line.textContent = '';
+      for (const ch of t) { const s = document.createElement('span'); s.className = 'ex-ch'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i++); s.textContent = ch; line.appendChild(s); }
+    });
+    sec.classList.add('is-ready');
+    if (!('IntersectionObserver' in window)) { sec.classList.add('is-in'); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }), { threshold: .4 });
+    io.observe(say);
+  });
+})();
+</script>
+<script>
+/* 12-14 品牌方區塊：左側固定「換個做法」，進入畫面時三個重點依序恢復；右側「品牌方」對話自動播放一輪，
+   最後出現「上架兌換 SENSE」標籤，停 5 秒後從頭再播；離開畫面暫停計時 */
+(() => {
+  const st = document.querySelector('.st-brand'); if (!st) return;
+  const msgs = [...st.querySelectorAll('.ex-bmsg')], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GAP = { them: 1500, me: 1100, end: 1600 }, CHIP = 900, HOLD = 5000;
+  let k = 0, timer = 0, visible = false;
+  const clear = () => { msgs.forEach(m => m.classList.remove('is-on', 'is-new')); st.classList.remove('is-chip'); k = 0; };
+  const tick = () => {
+    if (!visible) return;
+    if (k < msgs.length) {
+      const m = msgs[k++]; m.classList.add('is-on', 'is-new');
+      const next = msgs[k]; const wait = !next ? CHIP : next.classList.contains('is-end') ? GAP.end : next.classList.contains('think') ? GAP.me : GAP.them;
+      timer = setTimeout(tick, wait);
+    } else if (!st.classList.contains('is-chip')) { st.classList.add('is-chip'); timer = setTimeout(tick, HOLD); }
+    else { clear(); timer = setTimeout(tick, 600); }
+  };
+  if (reduce) { msgs.forEach(m => m.classList.add('is-on')); st.classList.add('is-chip', 'is-in'); return; }
+  new IntersectionObserver(([e]) => {
+    const v = e.intersectionRatio >= .4;
+    if (v) st.classList.add('is-in');
+    if (v && !visible) { visible = true; clearTimeout(timer); timer = setTimeout(tick, 500); }
+    else if (!v && visible) { visible = false; clearTimeout(timer); }
+  }, { threshold: [0, .4, 1] }).observe(st);
+})();
+</script>
+<script>
+/* 12-23 Plan 01 費用區與 Plan 03 觸及區動態：A 長條填滿後數字分階段增加；B 同心圓與清單依序出現 */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = (el, fn) => { el.classList.add('is-ready');
+    if (reduce || !('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { el.classList.add('is-in'); fn && fn(); io.disconnect(); } }), { threshold: .4 });
+    io.observe(el); };
+  document.querySelectorAll('.ex-pay').forEach(box => {
+    if (reduce) { run(box); return; }
+    /* 12-23 試做：數字一開始直接顯示（不翻動）；橘色條填滿後，「客人實際兌換」與「你只付」分階段增加 320 → 520 → 640 → 760，
+       每段之間停頓；橘色條每段擴張時帶一點點回彈，未兌換的文字貼著橘色條右緣移動。每次捲進畫面都從頭播放 */
+    const STAGES = [520, 640, 760], GROW_DELAY = 2600, STEP = 1600, PAUSE = 1000;
+    const all = [...box.querySelectorAll('[data-to]')], TOTAL = +all[0].dataset.to;
+    const growNums = all.slice(1).map(b => { const n = document.createElement('span'); n.className = 'ex-pay-num';
+      n.textContent = b.firstChild.textContent.trim(); b.firstChild.replaceWith(n); return { n, from: +b.dataset.to }; });
+    const fill = box.querySelector('.ex-pay-bar .on');
+    let growT = 0, growRaf = 0;
+    const setNum = v => growNums.forEach(({ n }) => { n.textContent = v.toLocaleString('en-US'); });
+    const ease = t => .5 - Math.cos(Math.PI * t) / 2;
+    /* 橘色條與數字走同一條緩進緩出曲線（同步），後半段多一個很小的外擴（這一段增量的 4%）再收回，做出輕微彈性 */
+    const spring = t => ease(t) + .04 * Math.sin(Math.PI * Math.max(0, (t - .5) / .5));
+    const grow = (k = 0, from = growNums[0].from) => {
+      if (k >= STAGES.length) return;
+      const to = STAGES[k], t0 = performance.now();
+      const f = now => { const p = Math.min(1, (now - t0) / STEP);
+        setNum(Math.round(from + (to - from) * ease(p)));
+        fill.style.width = ((from + (to - from) * spring(p)) / TOTAL * 100) + '%';
+        if (p < 1) growRaf = requestAnimationFrame(f); else { fill.style.width = (to / TOTAL * 100) + '%'; growT = setTimeout(() => grow(k + 1, to), PAUSE); } };
+      growRaf = requestAnimationFrame(f); };
+    const reset = () => { clearTimeout(growT); cancelAnimationFrame(growRaf); growT = growRaf = 0;
+      growNums.forEach(({ n, from }) => { n.textContent = from.toLocaleString('en-US'); }); fill.style.width = ''; };
+    box.classList.add('is-ready');
+    if (!('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.intersectionRatio >= .4) { if (!box.classList.contains('is-in')) { box.classList.add('is-in'); growT = setTimeout(grow, GROW_DELAY); } }
+      else if (!e.isIntersecting) { box.classList.remove('is-in'); reset(); }
+    }), { threshold: [0, .4] }).observe(box);
+  });
+  document.querySelectorAll('.ex-reach2').forEach(box => run(box));
 })();
 </script>
 </body>
