@@ -1252,6 +1252,12 @@ main.is-swapping { animation: mp-swap .35s ease; }
 [data-theme="dark"] #plan-1 .ex-pay .ex-flow-card { background: color-mix(in srgb, var(--alt-card) 55%, transparent); border-width: 1px; border-color: color-mix(in srgb, var(--white) 12%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 14%, transparent), 0 30px 60px -30px rgba(0, 0, 0, .5); }
 #plan-1 .ex-flow-stage > .ex-solve li { background: linear-gradient(135deg, color-mix(in srgb, var(--alt-card) 60%, transparent) 0%, color-mix(in srgb, var(--alt-card) 22%, transparent) 55%, color-mix(in srgb, var(--alt-card) 38%, transparent) 100%); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
   border: 1.5px solid var(--white); box-shadow: inset 0 1px 0 var(--white), inset 0 0 24px color-mix(in srgb, var(--white) 70%, transparent), 0 30px 60px -36px rgba(20, 42, 99, .22); }   /* 12-23 上方三張卡片也改玻璃質感，與費用卡一致 */
+#plan-1 .ex-flow-stage > .ex-solve li { background-size: 300% 100%; box-shadow: inset 0 1px 0 var(--white), 0 30px 60px -36px rgba(20, 42, 99, .22); }   /* 12-24 三張卡片的光影連成一整片：漸層拉成三倍寬，各卡顯示自己那一段；拿掉各自的內緣白光，避免接縫處一圈圈分開 */
+#plan-1 .ex-flow-stage > .ex-solve li:nth-child(1) { background-position: 0% 0; }
+#plan-1 .ex-flow-stage > .ex-solve li:nth-child(2) { background-position: 50% 0; }
+#plan-1 .ex-flow-stage > .ex-solve li:nth-child(3) { background-position: 100% 0; }
+@media (max-width: 767px) { #plan-1 .ex-flow-stage > .ex-solve li:nth-child(n) { background-size: 100% 100%; background-position: 0 0; box-shadow: inset 0 1px 0 var(--white), inset 0 0 24px color-mix(in srgb, var(--white) 70%, transparent), 0 30px 60px -36px rgba(20, 42, 99, .22); }
+  [data-theme="dark"] #plan-1 .ex-flow-stage > .ex-solve li:nth-child(n) { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 14%, transparent), 0 30px 60px -30px rgba(0, 0, 0, .5); } }   /* 手機直排各自分開，維持每張各自的光影 */
 [data-theme="dark"] #plan-1 .ex-flow-stage > .ex-solve li { background: color-mix(in srgb, var(--alt-card) 55%, transparent); border-width: 1px; border-color: color-mix(in srgb, var(--white) 12%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--white) 14%, transparent), 0 30px 60px -30px rgba(0, 0, 0, .5); }
 #plan-3 .ex-reach2 { margin-top: 0; }
 #plan-3 .ex-flow-card.ex-reach-card { padding: 40px 0 0; overflow: visible; border-radius: 0; background: transparent; box-shadow: none; }   /* 12-23 取消卡片樣式，區塊直接透明呈現在色帶上 */
@@ -1302,8 +1308,21 @@ main.is-swapping { animation: mp-swap .35s ease; }
   box-shadow: 0 0 22px 2px color-mix(in srgb, var(--mp-accent) 4%, transparent);
   animation-name: ex-wave; animation-duration: 6s; }
 @keyframes ex-wave { 0% { width: 24%; opacity: 0; } 6% { opacity: 1; } 45% { opacity: .6; } 85%, 100% { width: 116%; opacity: 0; } }
+/* 12-24 實心藍色同心圓（取代原本虛線圈）。由外到內越來越深（淡藍→淡寶藍→寶藍偏深），每圈下緣柔和陰影、上緣細亮線，像一層層疊起來；中心維持橘色；光波改成白色光帶疊在圓上 */
+.ex-reach2.is-solid .ex-ring { border: 0; box-shadow: inset 0 1.5px 0 var(--white), inset 0 3px 4px -2px color-mix(in srgb, var(--white) 70%, transparent), 0 14px 28px -12px rgba(20, 42, 99, .12); }   /* 12-24 上緣細亮邊加強：1.5px 白線＋內側淡白光，往兩側自然變細 */
+.ex-reach2.is-solid .ex-ring.r1 { background: color-mix(in srgb, var(--mod-product-tint) 70%, var(--white)); }   /* 12-24 整體調淡（三次） */
+.ex-reach2.is-solid .ex-ring.r2 { background: color-mix(in srgb, var(--mod-product) 20%, var(--mod-product-tint)); }
+.ex-reach2.is-solid .ex-ring.r3 { background: color-mix(in srgb, var(--mod-product) 55%, var(--mod-product-tint)); }
+.ex-reach2.is-solid .ex-ring.r0 { z-index: 2; box-shadow: inset 0 1.5px 0 color-mix(in srgb, var(--white) 65%, transparent), inset 0 3px 4px -2px color-mix(in srgb, var(--white) 35%, transparent), 0 14px 30px -10px rgba(20, 42, 99, .45); }
+[data-theme="dark"] .ex-reach2.is-solid .ex-ring { box-shadow: inset 0 1.5px 0 color-mix(in srgb, var(--white) 22%, transparent), 0 14px 28px -12px rgba(0, 0, 0, .4); }   /* 深色版：圈改成半透明寶藍，由外到內越來越深，避免淡藍在深底上太亮 */
+[data-theme="dark"] .ex-reach2.is-solid .ex-ring.r1 { background: color-mix(in srgb, var(--mod-product-strong) 10%, transparent); }
+[data-theme="dark"] .ex-reach2.is-solid .ex-ring.r2 { background: color-mix(in srgb, var(--mod-product-strong) 20%, transparent); }
+[data-theme="dark"] .ex-reach2.is-solid .ex-ring.r3 { background: color-mix(in srgb, var(--mod-product-strong) 34%, transparent); }
+.ex-reach2.is-solid .ex-ripple { z-index: 1;   /* 12-24 光波換回白色比較（淡藍版數值：--mod-product 3%／16%／30%，光暈 8%） */
+  background: radial-gradient(circle closest-side, transparent 70%, color-mix(in srgb, var(--white) 6%, transparent) 86%, color-mix(in srgb, var(--white) 28%, transparent) 97%, color-mix(in srgb, var(--white) 45%, transparent) 99%, transparent 100%);
+  box-shadow: 0 0 18px 1px color-mix(in srgb, var(--white) 18%, transparent); }
 .ex-ring-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-.ex-ring-lead { margin: 0 0 8px; font-size: 14px; line-height: 22px; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); }
+.ex-ring-lead { margin: 0 0 10px; font-size: 15px; line-height: 27px; font-weight: 700; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); }   /* 12-24 套用「換個做法」樣式（15／27、粗體、同色） */
 .ex-ring-list li { display: grid; grid-template-columns: 28px 1fr; gap: 2px 12px; padding: 14px 18px; border-radius: var(--r-20); background: color-mix(in srgb, var(--mp-accent) 5%, transparent); }
 .ex-ring-list li > i { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-style: normal;
   font-family: "Roboto Condensed", sans-serif; font-size: 14px; font-weight: 700; color: #FFFFFF; background: var(--mp-accent); }
@@ -1326,6 +1345,7 @@ main.is-swapping { animation: mp-swap .35s ease; }
   .ex-pay-bar { height: 16px; } .ex-pay-bar i { font-size: 0; }   /* 手機長條太窄放不下字，改在下方另列說明 */
   .ex-pay-legend { display: flex; flex-direction: column; gap: 2px; } .ex-pay-legend .off { text-align: left; }   /* 兩句說明較長，手機上下排 */
   .ex-ring-card { grid-template-columns: 1fr; gap: 32px; }
+  .ex-ring-lead { font-size: 14px; line-height: 25px; }   /* 同「換個做法」手機字級 */
   .ex-rings { max-width: 320px; }
   .ex-ring > b { font-size: 12px; padding: 2px 10px; }
   .ex-ring.r0 > b { font-size: 14px; } .ex-ring.r0 > span { display: none; }
@@ -1570,7 +1590,7 @@ main.is-swapping { animation: mp-swap .35s ease; }
   font-size: min(74px, calc((100vw - 80px) / 16.4)); line-height: 1.08; font-weight: 900; letter-spacing: -.02em; color: var(--alt-ink); }
 /* 12-14 逐字浮現（參考 sunbousai.jp）：每行是遮罩，字從下方依序滑上來；JS 拆字並加 --i，區塊進入畫面時加 .is-in */
 .ex-bridge-say.is-long { font-size: min(64px, calc((100vw - 80px) / 18.4)); }   /* 12-14 第二個銜接段：第一行 18 字 */
-.ex-bridge.is-turn { padding-top: 96px; }
+.ex-bridge.is-turn { padding-top: 176px; padding-bottom: 176px; }   /* 12-24 加高：上下各 +80px，大字上下仍等距 */
 .ex-say-line { display: block; overflow: hidden; padding-bottom: .06em; }
 .ex-ch { display: inline-block; }
 .ex-bridge.is-ready .ex-ch { transform: translateY(110%); opacity: 0; }
@@ -1594,7 +1614,7 @@ main.is-swapping { animation: mp-swap .35s ease; }
   .ex-solve { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
   .ex-solve li { padding: 18px 20px; }
   .ex-bridge { padding: 128px 20px 56px; }   /* 上方＝56＋Plan 02 手機上內距 72 */
-  .ex-bridge.is-turn { padding-top: 56px; }
+  .ex-bridge.is-turn { padding-top: 96px; padding-bottom: 96px; }   /* 12-24 手機加高：上下各 +40px */
   .ex-bridge-say.is-long { font-size: 30px; }   /* 手機不依寬度縮小，改成固定字級、允許折行 */
   .ex-bridge-say { padding: 0; border-radius: 0; font-size: 34px; line-height: 1.12; }
   .ex-bridge-lines { margin-bottom: 32px; }
@@ -1778,7 +1798,7 @@ main.is-swapping { animation: mp-swap .35s ease; }
     <div class="ex-flow-band ex-reach-band">
       <div class="ex-flow-stage">
         <div class="ex-flow-geo" aria-hidden="true"><span class="g1"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span><span class="g2"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span><span class="g3"><svg viewBox="0 0 100 100"><polygon points="50,9 92,91 8,91"/></svg></span></div>
-        <div class="ex-trial ex-reach2 is-wave">
+        <div class="ex-trial ex-reach2 is-wave is-solid">
           <h3 class="ex-sub">商品票券化，走進更多平台</h3>
           <div class="ex-flow-card ex-reach-card">
             <div class="ex-ring-card">
