@@ -267,8 +267,8 @@ a.bp-item:focus-visible { outline: 2px solid var(--cta-orange); outline-offset: 
   .alt-book { min-height: 560px; padding: 96px 20px calc(96px + 32px); }
 }
 
-/* 留資表單卡片（2026-11-13）：外框參考使用者提供的頁籤卡片（左上頁籤、右側用內凹圓角接進卡片本體）；
-   欄位參考使用者提供的表單（淺灰底大圓角、粗體標籤在上、輸入文字在下、下拉選單右側小三角）。模組專屬，先留在本頁。 */
+/* 留資表單卡片（2026-11-13）：外框為頁籤卡片（左上頁籤、右側用內凹圓角接進卡片本體）；
+   欄位樣式（淺灰底大圓角、粗體標籤在上、輸入文字在下、下拉選單右側小三角）。模組專屬，先留在本頁。 */
 .book-inner { max-width: 1040px; width: 100%; }
 /* 半透明毛玻璃（2026-11-13）：光環經過卡片後方時透出模糊的彩色。
    玻璃底分成三塊（卡片本體 ::before、頁籤 ::before、內凹圓角 ::after），各自加 backdrop-filter；
@@ -325,7 +325,7 @@ a.bp-item:focus-visible { outline: 2px solid var(--cta-orange); outline-offset: 
 
 
 /* ── 共用：footer ── */
-/* Footer（2026-11-13）：版面參考使用者提供的風格（左 logo 與主選單、右圓角卡片列表），內容依 PM 的連結表。
+/* Footer（2026-11-13）：版面（左 logo 與主選單、右圓角卡片列表），內容依 PM 的連結表。
    左：logo、已上線的三個模組、公司資訊；中：股感集團（開新分頁）；右：關於我們／業務合作（寄信）；底：版權 */
 .alt-foot { --foot-r: 64px; position: relative; margin-top: calc(-1 * var(--foot-r)); border-radius: var(--foot-r) var(--foot-r) 0 0;   /* 往上疊進網點區塊，左右上角用大圓角銜接 */
   padding: 120px 40px 40px; background: var(--alt-page); color: var(--alt-ink); }
@@ -387,7 +387,7 @@ section.foot-col { gap: 0; }   /* 單一區塊的欄：標題與卡片間距沿�
 
 /* ── 模組說明頁（2026-11-16 試做，商品 SENSE 先做）──
    共用框架八段：首屏 → 適合誰（角色切換）→ 怎麼運作 → 主力互動 → 計價與保障 → 常見問題 → 其他模組 → 留資。
-   內容參考工程師提供的說明頁草稿；金額、比例一律為示意數字並標註「依平台設定」。class 以 mp- 開頭，先留在本頁。 */
+   金額、比例一律為示意數字並標註「依平台設定」。class 以 mp- 開頭，先留在本頁。 */
 .mp-wrap { width: min(1200px, 100%); margin: 0 auto; }
 .mp-sec { padding: 120px 40px; }
 .mp-eyebrow { margin: 0 0 12px; font-family: "Roboto Condensed", sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mp-accent); }
@@ -480,12 +480,12 @@ section.foot-col { gap: 0; }   /* 單一區塊的欄：標題與卡片間距沿�
   .who-dcard h3 { font-size: 18px; line-height: 28px; }
   .who-dcard p { font-size: 14px; line-height: 24px; }
 }
-/* 卡片頂端放大號碼（11-19 定案 A 款，同參考範例），標題與說明在卡片下半部 */
+/* 卡片頂端放大號碼（11-19 定案 A 款），標題與說明在卡片下半部 */
 .who-deal.is-num .who-dcard { justify-content: flex-start; }
 .who-num { margin-bottom: auto; font-family: "Roboto Condensed", sans-serif; font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -.02em; color: var(--who-ink); }
 .who-deal.is-num .who-dcard h3 { margin-bottom: 12px; }
 @media (max-width: 1079px) { .who-num { font-size: 44px; margin-bottom: 20px; } }
-/* 卡片配色（11-19，參考手牌配色；1、3 已改淺色調）：每張不同的實心底色、和白色背景拉開；細框（1px 半透明白）＋頂部淡淡的反光漸層，做出玻璃片的感覺。
+/* 卡片配色（11-19；1、3 已改淺色調）：每張不同的實心底色、和白色背景拉開；細框（1px 半透明白）＋頂部淡淡的反光漸層，做出玻璃片的感覺。
    第一張深靛藍、第二張品牌橘（重點）、第三張更深的夜藍；深色卡上文字白，橘卡上文字深色 */
 #who, #plans, #which, .ex-flow { --card-a: #D3DEF4; --card-b: var(--cta-orange); --card-c: #F8F9FC; }   /* 11-19：1、3 淺色調並拉開對比——1 較深的淺藍、3 接近白的淺灰；2 維持品牌橘 */
 [data-theme="dark"] #who, [data-theme="dark"] #plans, [data-theme="dark"] #which, [data-theme="dark"] .ex-flow { --card-a: #24346E; --card-c: #1A2350; }
@@ -879,7 +879,7 @@ html { scroll-behavior: smooth; }
 /* 方案 01 簡化流程圖（12-11）：企業 ⇄ SENSE ⇄ 多家票券商，
    藍線＝票券、橘線＝費用、灰線＝請求；手機改直式，箭頭改成 ↓／↑ */
 .ex-flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
-/* 12-11 節點改成霧態玻璃（Apple 風格）：半透明白＋背景模糊與加飽和、白色亮邊與上緣高光；
+/* 12-11 節點改成霧態玻璃：半透明白＋背景模糊與加飽和、白色亮邊與上緣高光；
    12-11 原本在節點後方墊淡彩光暈（藍／粉／薄荷），已依使用者決定移除，節點維持白色霧面 */
 .ex-node { display: flex; flex-direction: column; justify-content: center; align-self: stretch; gap: 6px; padding: 24px 20px; border-radius: var(--r-30); text-align: center;   /* 12-11 三張等高：撐滿整列、內容垂直置中 */
  
@@ -944,13 +944,13 @@ html { scroll-behavior: smooth; }
   .ex-reach-to .ex-node { margin: 4px 0; padding: 12px 16px; min-height: 0; }
   .ex-reach > .ex-node { min-height: 0; }
 }
-/* 流程圖外框（12-11，參考 about.miroom.com/careers 的 Company Deck 區）：滿版色塊＋中間浮動白卡，
+/* 流程圖外框（12-11）：滿版色塊＋中間浮動白卡，
    卡片後方三個圓角三角形慢速平面旋轉（灰、淡綠順逆錯開）；減少動態效果時停住 */
 #plan-1, #plan-3 { overflow-x: clip; container-type: inline-size; }   /* 12-11 以區塊內容寬（不含捲軸、內距）當基準：色塊＝內容寬＋左右內距＝滿版，卡片＝內容寬 */
 .ex-flow-band { --sec-pad: 40px; position: relative; width: calc(100cqw + var(--sec-pad) * 2); margin: 0 calc(50% - 50cqw - var(--sec-pad));   /* 12-11 對調後接在說明下方，上方間距交給說明的 40px */ padding: 88px 24px 96px; box-sizing: border-box; overflow: hidden; background: var(--mp-band); }   /* 12-11 調淡：由 --mp-seg 改為 --mp-band */
 .ex-flow-stage { position: relative; width: min(1200px, 100cqw); margin: 0 auto; }   /* 12-11 加寬到和內容區相同（cqw＝區塊內容寬，同 .mp-wrap），小標題與卡片左緣對齊上方內容 */
 .ex-flow-card { --amber: color-mix(in srgb, var(--toast-line) 78%, var(--white)); position: relative; z-index: 1; overflow: hidden; padding: 40px; border-radius: var(--r-20); background: var(--alt-card); box-shadow: 0 30px 60px -30px rgba(20, 42, 99, .35); }
-/* 卡片左上角的橘色視覺（12-11，參考 Company Deck 目錄頁）：斜向光暈（12-11 光條已移除）；12-11 改淡鵝黃：由 --toast-line 加白調出（變數名沿用 --amber） */
+/* 卡片左上角的橘色視覺（12-11）：斜向光暈（12-11 光條已移除）；12-11 改淡鵝黃：由 --toast-line 加白調出（變數名沿用 --amber） */
 .ex-flow-card::before { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(120% 130% at 0 0, color-mix(in srgb, var(--amber) 55%, transparent) 0%, color-mix(in srgb, var(--amber) 22%, transparent) 26%, transparent 46%); }
 .ex-reach-card::before { display: none; }   /* 12-11 方案 03 卡片先不放光暈（試過左上鵝黃、右下淡綠、左上綠） */
@@ -961,7 +961,7 @@ html { scroll-behavior: smooth; }
 .ex-flow-stage > .ex-turn, .ex-flow-stage > .ex-solve { position: relative; z-index: 1; }
 .ex-flow-stage > .ex-turn { margin: 0 0 24px; }
 .ex-flow-stage > .ex-solve { margin: 0 0 120px; }   /* 12-14 和「票券和費用怎麼走」拉開（原 64px） */
-/* 12-14 三張卡片改成參考圖樣式：上方大圓角拱門、上圖下文、文字置中，不放 CTA；插圖為使用者提供的彩色等角插圖（透明底 webp） */
+/* 12-14 三張卡片樣式：上方大圓角拱門、上圖下文、文字置中，不放 CTA；插圖為使用者提供的彩色等角插圖（透明底 webp） */
 .ex-flow-stage > .ex-solve li { align-items: center; gap: 10px; padding: 56px 28px 36px; text-align: center; border-radius: 80px 80px var(--r-20) var(--r-20); }
 .ex-flow-stage > .ex-solve .ex-q { align-self: center; text-align: center; text-decoration: none; }   /* 12-14 問句置中、拿掉刪除線 */
 .ex-solve-pic { display: block; width: 100%; height: 220px; margin-bottom: 14px; object-fit: contain; }
@@ -1039,7 +1039,7 @@ html { scroll-behavior: smooth; }
   .ex-steps-geo .g5 { left: -90px; top: 340px; width: 150px; height: 140px; }
   .ex-steps-geo .g6 { left: auto; right: -16px; top: 420px; width: 80px; height: 80px; }
 }
-/* 步驟列動態（12-10 定案 A）：大虛線圓交疊，依序浮現後錯開成斜階梯（參考網站的效果，改成自動播放）。
+/* 步驟列動態（12-10 定案 A）：大虛線圓交疊，依序浮現後錯開成斜階梯（自動播放）。
    進入畫面約 40% 時自動播放一次，不綁捲動；只在桌機（1024 以上）套用，平板與手機維持直式列表。 */
 .ex-steps li:nth-child(1) { --i: 0; } .ex-steps li:nth-child(2) { --i: 1; } .ex-steps li:nth-child(3) { --i: 2; }
 .ex-steps li:nth-child(4) { --i: 3; } .ex-steps li:nth-child(5) { --i: 4; } .ex-steps li:nth-child(6) { --i: 5; }
@@ -1185,18 +1185,18 @@ main.is-swapping { animation: mp-swap .35s ease; }
 @media (prefers-reduced-motion: reduce) { .mp-panel { animation: none; } .st-panel, .st-ch, .st-bag, .st-ok, .st-deal, .st-split, .st-cols span { transition: none !important; } .st-links path, .st-buy { animation: none !important; } .mp-stage, .mp-stage i, .mp-col-amt { transition: none; } .mp-mod, .mp-mod .mp-arrow { transition: none; } }
 
 
-/* 怎麼運作的配色（11-19，參考暖灰展示窗）：面板暖淺灰、框線與分隔線暖灰、說明卡更深一階的暖灰；深色模式維持原本的深藍系 */
+/* 怎麼運作的配色（11-19）：面板暖淺灰、框線與分隔線暖灰、說明卡更深一階的暖灰；深色模式維持原本的深藍系 */
 [data-theme="light"] .st { --st-bg: #FAF9F7; --st-line: #EAE7E2; --st-card: #F0EDE8; --st-seg: #E6E2DC; --st-hover: rgba(60, 50, 40, .03);   /* 11-19 再調淡：面板接近白，只留一點暖灰 */
   --st-scene: #FFFFFF; }   /* 11-19 右側插圖區改純白 */   /* 右側插圖區：同色調再調淡，中心更亮 */
 [data-theme="dark"] .st  { --st-scene: radial-gradient(70% 70% at 60% 55%, var(--mp-tint), transparent 72%), var(--alt-card); --st-bg: var(--mp-band); --st-line: var(--alt-line); --st-card: color-mix(in srgb, var(--alt-ink) 7%, var(--mp-band)); --st-seg: rgba(255, 255, 255, .14); --st-hover: rgba(255, 255, 255, .05); }
-/* 怎麼運作（11-19 改版，參考分頁式展示窗）：整塊大圓角面板；上方 5 個分頁（目前步驟整格品牌橘、步驟名稱＋等寬小編號），
+/* 怎麼運作（11-19 改版）：整塊大圓角面板；上方 5 個分頁（目前步驟整格品牌橘、步驟名稱＋等寬小編號），
    分頁下方是橘色分段進度條；左下一張灰底卡片放目前步驟的標題與說明，下方保留曝光／成交數字；右半邊是插圖，背景柔和光暈。
    功能不變：每步 6 秒自動播放、點區塊暫停、點分頁或箭頭切換 */
 .st { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto 1fr;
   grid-template-areas: "bars bars" "prog scene" ". scene" "copy scene" "foot scene" ". scene";   /* 11-19 說明卡＋數字在左欄垂直置中 */ gap: 0; align-items: stretch;
   border: 1px solid var(--st-line); border-radius: 32px; background: var(--st-bg); overflow: hidden; }
 .st-text { display: contents; }
-.st-bars { grid-area: bars; display: flex; gap: 0; border-bottom: 1px solid var(--st-line); }   /* 11-19 分頁依文字寬度排列、靠左，不撐滿整列（同參考圖） */
+.st-bars { grid-area: bars; display: flex; gap: 0; border-bottom: 1px solid var(--st-line); }   /* 11-19 分頁依文字寬度排列、靠左，不撐滿整列 */
 .st-bar { gap: 0; }
 .st-lbl { order: 0; display: flex; align-items: baseline; gap: 8px; padding: 22px 40px; white-space: nowrap; font-size: 18px; line-height: 24px; font-weight: 800;
   letter-spacing: .02em; color: var(--alt-ink); transition: background .3s, color .3s; }
@@ -1205,7 +1205,7 @@ main.is-swapping { animation: mp-swap .35s ease; }
 .st-bar[aria-current="step"] .st-lbl b { color: rgba(255, 255, 255, .8); }
 .st-bar:not([aria-current="step"]):hover .st-lbl { background: var(--st-hover); }
 .st-track { display: none; }   /* 11-19：進度條移到左欄頂端（.st-prog），分頁裡不再顯示 */
-.st-prog { grid-area: prog; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 32px 40px 0; }   /* 11-19 移到左欄頂端（同參考圖）；下方不留固定間距，讓說明卡上下空間相等 */
+.st-prog { grid-area: prog; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 32px 40px 0; }   /* 11-19 移到左欄頂端；下方不留固定間距，讓說明卡上下空間相等 */
 .st-prog span { height: 5px; background: var(--st-seg); overflow: hidden; }
 .st-prog i { display: block; height: 100%; width: calc(var(--f, 0) * 100%); background: var(--cta-orange); }
 .st-fill { background: var(--cta-orange); }
@@ -1416,11 +1416,11 @@ main.is-swapping { animation: mp-swap .35s ease; }
 /* 試算區兩行說明（11-19）：比照「※ 示意數字」——12px、淺灰（次要文字色再淡 40%） */
 #split .mp-viz-note, #split .mp-note { font-size: 12px; line-height: 18px; color: var(--alt-ink-soft); opacity: .6; }
 
-/* 段落眉標改成橘色膠囊標籤（11-19，參考 TEAM 標籤）：實心品牌橘、白色大寫小字；不顯示前面的圓點 */
+/* 段落眉標改成橘色膠囊標籤（11-19）：實心品牌橘、白色大寫小字；不顯示前面的圓點 */
 .mp-eyebrow-star { display: inline-flex; width: fit-content; align-items: center; padding: 3px 10px; border-radius: var(--r-30); background: var(--cta-orange); color: #fff; letter-spacing: .1em; font-size: 11px; line-height: 16px; }   /* 11-19 縮小：字 14→11px、膠囊內距縮小 */
 .mp-eyebrow-star .mp-ball { display: none; }
 
-/* 計價與保障（11-19 改版，參考弧形評論輪播）：四張卡片排在一條向下彎的弧線上，中間那張擺正、兩側依距離往下沉並往外旋轉；
+/* 計價與保障（11-19 改版）：四張卡片排在一條向下彎的弧線上，中間那張擺正、兩側依距離往下沉並往外旋轉；
    最外側的卡片會切出畫面。下方「上一個／下一個」＋圓點切換，點兩側卡片也會轉到中間；鍵盤左右鍵可切換。卡片複製一組讓兩側都有卡 */
 #pricing { overflow-x: clip; }
 .mp-grid2.pc-arc { --gap: 400px; --cw: 360px; display: block; position: relative; height: 330px; margin-bottom: 8px; }
@@ -1461,7 +1461,7 @@ main.is-swapping { animation: mp-swap .35s ease; }
 .pc-prog button:focus-visible { outline: 2px solid var(--cta-orange); outline-offset: 2px; }
 [data-theme="dark"] .pc-prog button i { background: rgba(255, 255, 255, .14); }
 
-/* 結算流程（11-19，參考貼紙風卡片）：整排包成一張白卡＋1px 深靛藍細框，下方一塊實心淡橘偏移底（往下錯開 6px）；
+/* 結算流程（11-19）：整排包成一張白卡＋1px 深靛藍細框，下方一塊實心淡橘偏移底（往下錯開 6px）；
    左上角壓一個波浪邊圓章「結算流程」：波浪形狀慢慢轉（14 秒一圈），文字不轉；減少動態效果時不轉 */
 .flow-card { position: relative; margin-top: 56px; }
 .flow-card .mp-flow { margin-top: 0; padding: 32px 32px 30px 48px; border: 1px solid var(--alt-line); box-shadow: none; }   /* 11-19 邊框改灰色；移除淡橘偏移底 */
@@ -1477,7 +1477,7 @@ main.is-swapping { animation: mp-swap .35s ease; }
   .flow-badge { left: -10px; top: -14px; width: 36px; height: 36px; }
 }
 
-/* 輪播導覽改成膠囊點（11-19，參考圖一）：一般是淺橘短膠囊，輪到的那張展開成較長的實心品牌橘；寬度以動畫展開 */
+/* 輪播導覽改成膠囊點（11-19）：一般是淺橘短膠囊，輪到的那張展開成較長的實心品牌橘；寬度以動畫展開 */
 .pc-prog { display: flex; justify-content: center; gap: 6px; width: auto; }
 .pc-prog button { width: 20px; height: 7px; padding: 0; border-radius: 4px;   /* 11-19 等比例縮小（約 0.6 倍） */ background: #FFE2D1; transition: width .4s cubic-bezier(.3, .8, .3, 1), background .3s; }
 .pc-prog button.is-on { width: 40px; background: var(--cta-orange); }
@@ -1584,11 +1584,11 @@ main.is-swapping { animation: mp-swap .35s ease; }
 .ex-bridge-say { margin: 0; max-width: 900px; padding: 24px 40px; border-radius: 8px 40px 40px 40px; background: var(--alt-card); box-shadow: 0 24px 48px -28px rgba(20, 42, 99, .35); text-align: center; font-size: clamp(24px, 3vw, 36px); line-height: 1.4; font-weight: 700; letter-spacing: var(--tracking-wider); color: var(--alt-ink); text-wrap: balance; }
 .ex-intro-po { font-size: 18px; }
 /* 銜接句二＋品牌方情境 */
-/* 12-14 參考 sunbousai.jp 首屏「GOOD PARTNER」：拿掉對話泡泡，改成超大、極粗、緊排的黑字，兩行、靠左；第二行 16 個字，字級依內容寬度計算，剛好一行放得下 */
+/* 12-14 拿掉對話泡泡，改成超大、極粗、緊排的黑字，兩行、靠左；第二行 16 個字，字級依內容寬度計算，剛好一行放得下 */
 .ex-bridge-chat { align-items: flex-start; }
 .ex-bridge-say { max-width: none; padding: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; text-wrap: wrap;
   font-size: min(74px, calc((100vw - 80px) / 16.4)); line-height: 1.08; font-weight: 900; letter-spacing: -.02em; color: var(--alt-ink); }
-/* 12-14 逐字浮現（參考 sunbousai.jp）：每行是遮罩，字從下方依序滑上來；JS 拆字並加 --i，區塊進入畫面時加 .is-in */
+/* 12-14 逐字浮現：每行是遮罩，字從下方依序滑上來；JS 拆字並加 --i，區塊進入畫面時加 .is-in */
 .ex-bridge-say.is-long { font-size: min(64px, calc((100vw - 80px) / 18.4)); }   /* 12-14 第二個銜接段：第一行 18 字 */
 .ex-bridge.is-turn { padding-top: 176px; padding-bottom: 176px; }   /* 12-24 加高：上下各 +80px，大字上下仍等距 */
 .ex-say-line { display: block; overflow: hidden; padding-bottom: .06em; }
