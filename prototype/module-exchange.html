@@ -711,7 +711,7 @@ section.foot-col { gap: 0; }   /* 單一區塊的欄：標題與卡片間距沿�
 .mp-faq summary:focus-visible { outline: 2px solid var(--cta-orange); outline-offset: 4px; border-radius: 6px; }
 .mp-faq details p { margin: 0 0 22px; font-size: 15px; line-height: 26px; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); }
 .ex-faq-q { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }   /* 12-29 FAQ 依方案分組：問題上方加方案膠囊 */
-.ex-faq-pill { display: inline-flex; padding: 3px 10px; border-radius: var(--r-8); background: var(--mp-accent); color: var(--white); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }   /* 尺寸沿用眉標膠囊 .mp-eyebrow-star，改藍底白字；12-29 圓角降低：--r-30（高 22px，實際 11px 全圓）→ --r-8（8px） */
+.ex-faq-pill { display: inline-flex; padding: 3px 10px; border-radius: var(--r-8); background: var(--accent); color: var(--white); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }   /* 尺寸沿用眉標膠囊 .mp-eyebrow-star，改藍底白字；12-29 圓角降低：--r-30（高 22px，實際 11px 全圓）→ --r-8（8px）；12-29 底色改淡一階：--mp-accent（#1A81F6）→ --accent（#4D9DF8） */
 .ex-faq-plan { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); }   /* 12-29 膠囊只放 Plan 編號，方案名稱放在膠囊右側；字級 14→13px；顏色改藍灰色（--alt-ink-soft，同 FAQ 回答文字）；字重 700→500（膠囊本身維持 700） */
 
 /* 兌換 SENSE 的故事場景（2026-12-09）：左邊是企業的專屬兌換頁，右邊依步驟累積提示——
@@ -1831,10 +1831,7 @@ main.is-swapping { animation: mp-swap .35s ease; }
         </div>
       </div>
     </div>
-    <h3 class="ex-sub">看看已上線的兌換平台</h3>
-    <div class="ex-cases">
-      <article class="ex-case mp-card"><div class="ex-shot is-phone"><img src="exchange-assets/case-systex.jpg" alt="精誠 喜客券商城手機畫面截圖" loading="lazy"></div><div class="ex-case-body"><h3>精誠 喜客券商城</h3><p class="ex-desc">集團會員用 e point 點數兌換票券與商品，首頁以活動輪播與推薦商品呈現。</p></div></article><article class="ex-case mp-card"><div class="ex-shot is-phone"><img src="exchange-assets/case-sushiexpress.jpg" alt="爭鮮 喜客券平台手機畫面截圖" loading="lazy"></div><div class="ex-case-body"><h3>爭鮮 喜客券平台</h3><p class="ex-desc">品牌會員專屬的電子禮券，提供 300～1,000 元多種面額的單次抵用券，購券滿千享折扣。</p></div></article><article class="ex-case mp-card"><div class="ex-shot is-phone"><img src="exchange-assets/case-ipass.jpg" alt="iPASS MONEY 喜客券平台手機畫面截圖" loading="lazy"></div><div class="ex-case-body"><h3>iPASS MONEY 喜客券平台</h3><p class="ex-desc">依咖啡、便利商店、速食等分類瀏覽多品牌票券，搭配點數回饋活動。</p></div></article>
-    </div>
+    <!-- 12-29 已上線案例（名稱與截圖）尚未確認可公開，兩個版本都先移除；原內容可從 git 歷史找回 -->
   </div>
 </section>
 
