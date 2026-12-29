@@ -710,6 +710,9 @@ section.foot-col { gap: 0; }   /* 單一區塊的欄：標題與卡片間距沿�
 .mp-faq details[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
 .mp-faq summary:focus-visible { outline: 2px solid var(--cta-orange); outline-offset: 4px; border-radius: 6px; }
 .mp-faq details p { margin: 0 0 22px; font-size: 15px; line-height: 26px; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); }
+.ex-faq-q { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }   /* 12-29 FAQ 依方案分組：問題上方加方案膠囊 */
+.ex-faq-pill { display: inline-flex; padding: 3px 10px; border-radius: var(--r-8); background: var(--mp-accent); color: var(--white); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }   /* 尺寸沿用眉標膠囊 .mp-eyebrow-star，改藍底白字；12-29 圓角降低：--r-30（高 22px，實際 11px 全圓）→ --r-8（8px） */
+.ex-faq-plan { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: var(--tracking-wider); color: var(--alt-ink-soft); }   /* 12-29 膠囊只放 Plan 編號，方案名稱放在膠囊右側；字級 14→13px；顏色改藍灰色（--alt-ink-soft，同 FAQ 回答文字）；字重 700→500（膠囊本身維持 700） */
 
 /* 兌換 SENSE 的故事場景（2026-12-09）：左邊是企業的專屬兌換頁，右邊依步驟累積提示——
    1 送出申請 → 2 平台方：SSO／點數／金流串接；票券方：由合作票券商發行 → 3 兌換頁上線、票券進到頁面 → 4 會員兌換（扣點或核銷）。
@@ -1852,12 +1855,13 @@ main.is-swapping { animation: mp-swap .35s ease; }
       <h2 class="mp-h2 mp-h2-mark" id="faq-title">開始之前，大家常問</h2>
     </div>
     <div class="mp-faq">
-      <details class="mp-card"><summary>什麼時候開始計費？</summary><p>客戶取券成功才計費，次月統一請款。</p></details>
-      <details class="mp-card"><summary>序號沒用完怎麼辦？</summary><p>未兌換或過期的序號不計費。</p></details>
-      <details class="mp-card"><summary>需要準備哪些串接？</summary><p>至少要有 SSO 登入與點數串接，金流為選配。</p></details>
-      <details class="mp-card"><summary>還沒有點數制度可以申請嗎？</summary><p>可以，專人會和你討論點數規劃。</p></details>
-      <details class="mp-card"><summary>哪些商品可以票券化？</summary><p>實體商品、服務和電子票券都可以。</p></details>
-      <details class="mp-card"><summary>履約由誰負責？</summary><p>由合作票券商發行，並負擔履約保障。</p></details>
+      <details class="mp-card"><summary><span class="ex-faq-q"><span class="ex-faq-plan"><b class="ex-faq-pill">All Plans</b></span>三種方案該怎麼選？</span></summary><p>想送票券給客戶，選 Plan 01；想把自家商品變成票券販售，選 Plan 02；想讓會員用點數兌換，選 Plan 03。還不確定也可以先預約洽談。</p></details>
+      <details class="mp-card"><summary><span class="ex-faq-q"><span class="ex-faq-plan"><b class="ex-faq-pill">Plan 01</b>票券序號採購</span>什麼時候開始計費？沒用完的序號怎麼辦？</span></summary><p>客戶輸入序號、取券成功才計費，次月統一請款。未兌換或過期的序號不計費；取券後未使用的票券，會依退費規則把費用退還給企業。</p></details>
+      <details class="mp-card"><summary><span class="ex-faq-q"><span class="ex-faq-plan"><b class="ex-faq-pill">Plan 02</b>商品票券化</span>哪些商品可以票券化？</span></summary><p>實體商品、服務和電子票券都可以。</p></details>
+      <details class="mp-card"><summary><span class="ex-faq-q"><span class="ex-faq-plan"><b class="ex-faq-pill">Plan 02</b>商品票券化</span>履約由誰負責？</span></summary><p>由合作票券商發行，並負擔履約保障。</p></details>
+      <details class="mp-card"><summary><span class="ex-faq-q"><span class="ex-faq-plan"><b class="ex-faq-pill">Plan 03</b>專屬兌換平台</span>需要準備哪些串接？</span></summary><p>至少要有 SSO 登入與點數串接，金流為選配。</p></details>
+      <details class="mp-card"><summary><span class="ex-faq-q"><span class="ex-faq-plan"><b class="ex-faq-pill">Plan 03</b>專屬兌換平台</span>還沒有點數制度可以申請嗎？</span></summary><p>可以，專人會和你討論點數規劃。</p></details>
+      <details class="mp-card"><summary><span class="ex-faq-q"><span class="ex-faq-plan"><b class="ex-faq-pill">Plan 03</b>專屬兌換平台</span>專屬兌換平台怎麼收費？</span></summary><p>依會員規模與串接需求評估，由專人提供報價。</p></details>
     </div>
   </div>
 </section>
